@@ -1,0 +1,9 @@
+{"file":"AGENTS.md","reason":"Cloud-only policy: no local build/test/analyzer/install/download/hydration/WSL; retain current API 3 pins and payloads."}
+{"file":".trellis/tasks/11-26-github-cloud-migration/prd.md","reason":"Operative approved-decision summary: follow-up is planning only and depends on completed migration publication/parity/handoff."}
+{"file":".trellis/tasks/11-26-github-cloud-migration/research/README.md","reason":"Current policy/decisions and receipt index; do not execute historical merge/cleanup/native proposals."}
+{"file":".trellis/spec/guides/cross-layer-thinking-guide.md","reason":"Define producer/lock/hydration/plugin/consumer contracts before any later implementation or pin change."}
+{"file":".trellis/tasks/11-27-native-api3-immutable-hydration/prd.md","reason":"Current follow-up requirements, exact 2026-12-05 expiry/platform gaps and producer AND downstream consumer promotion gate; no activation now."}
+{"file":".trellis/tasks/11-26-github-cloud-migration/research/unified-cloud.md","reason":"Historical exact API 3 source/run/artifact/expiry and six-platform evidence gaps; refresh only when follow-up execution is authorized."}
+{"file":".trellis/tasks/11-26-github-cloud-migration/research/ci.md","reason":"Historical native/platform/signing/runtime and required-success gate gaps; recommendations are not current implementation authority."}
+{"file":".trellis/tasks/11-26-github-cloud-migration/research/hygiene.md","reason":"Historical lock/payload/importer compatibility and read-only hydration design gaps; preserve working payloads during candidate validation."}
+{"file":".trellis/tasks/11-26-github-cloud-migration/research/coordination.md","reason":"Historical core/app pins and installer ownership; no production adoption before producer plus downstream consumer exact-candidate evidence."}

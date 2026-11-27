@@ -1,0 +1,10 @@
+{
+  "module": {
+    "name": "spike_plugin",
+    "type": "har",
+    "deviceTypes": [
+      "default",
+      "tablet",
+    ]
+  }
+}

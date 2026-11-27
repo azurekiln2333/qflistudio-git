@@ -1,0 +1,12 @@
+diff --git a/native/src/qfli_git.c b/native/src/qfli_git.c
+index b03c473..3ab7a24 100644
+--- a/native/src/qfli_git.c
++++ b/native/src/qfli_git.c
+@@ -229,6 +229,7 @@ static int qg_credentials_cb(git_credential **out, const char *url, const char *
+ 	const char *username;
+ 
+ 	(void)url;
++	(void)username_from_url;
+ 	(void)allowed_types;
+ 
+ 	if (cb == NULL || cb->token == NULL || cb->token[0] == '\0')

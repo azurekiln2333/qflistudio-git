@@ -1,0 +1,13 @@
+diff --git a/native/test/smoke.c b/native/test/smoke.c
+index e2ed023..b130afc 100644
+--- a/native/test/smoke.c
++++ b/native/test/smoke.c
+@@ -310,7 +315,7 @@ static int test_local(const char *root)
+ 
+ 	CHECK(qg_add_all(repo, &err));
+ 	CHECK(qg_merge_commit(repo, "merge feature", AUTHOR_NAME, AUTHOR_EMAIL, merge_oid, &err));
+-	if (head_state_is(repo, "none", "head reports no merge after the merge commit") < 0)
++	if (head_state_is(repo, "clean", "head reports no merge after the merge commit") < 0)
+ 		goto done;
+ 
+ 	if (head_oid(repo, pushed_oid) < 0)

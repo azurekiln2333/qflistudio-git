@@ -1,0 +1,12 @@
+{
+  "source_relative": "dv-a/DEVICE_REPORT.md",
+  "source_absolute": "D:/MyNewProjects/_wt/qfli_git/dv-a/DEVICE_REPORT.md",
+  "source_commit": "26f719f05387ed3e4dcf43d73d603f90fe1b2e8d",
+  "bytes": 5574,
+  "source_sha256": "4fe7fbac51b05b5b099bdc9692e02765521fa4febb4b73328a6f52a4b64782cc",
+  "backup_relative": "originals/dv-pi-a/DEVICE_REPORT.md",
+  "backup_sha256": "4fe7fbac51b05b5b099bdc9692e02765521fa4febb4b73328a6f52a4b64782cc",
+  "byte_verified": true,
+  "public": false,
+  "reason": "sensitive device history; original kept private; sanitized conclusion already exists at research/dv-pi-a-sanitized.md"
+}

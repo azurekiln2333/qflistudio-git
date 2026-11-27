@@ -1,0 +1,14 @@
+diff --git a/native/test/smoke.c b/native/test/smoke.c
+index e2ed023..b130afc 100644
+--- a/native/test/smoke.c
++++ b/native/test/smoke.c
+@@ -238,6 +240,9 @@ static int test_local(const char *root)
+ 		printf("     branch is %s\n", branch);
+ 	}
+ 
++	if (head_state_is(repo, "clean", "head reports a clean repository") < 0)
++		goto done;
++
+ 	if (push_branch(repo, branch) < 0)
+ 		goto done;
+ 

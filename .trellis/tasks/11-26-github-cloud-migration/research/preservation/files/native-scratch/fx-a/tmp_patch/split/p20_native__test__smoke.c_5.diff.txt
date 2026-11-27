@@ -1,0 +1,20 @@
+diff --git a/native/test/smoke.c b/native/test/smoke.c
+index e2ed023..b130afc 100644
+--- a/native/test/smoke.c
++++ b/native/test/smoke.c
+@@ -386,13 +445,13 @@ static int test_local(const char *root)
+ 	}
+ 	printf("ok   cloned head matches the pushed fast-forward commit\n");
+ 
+-	result = 0;
++	status = 0;
+ 
+ done:
+ 	qg_string_free(conflicts);
+ 	qg_repo_free(clone);
+ 	qg_repo_free(repo);
+-	return result;
++	return status;
+ }
+ 
+ static int test_https(const char *root, const char *url)

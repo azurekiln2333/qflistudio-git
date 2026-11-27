@@ -1,0 +1,16 @@
+{"file":"AGENTS.md","reason":"Clone-visible cloud-only policy; no local builds/tests/analyzers/installs/downloads/WSL and no API 3 pin/payload change."}
+{"file":".trellis/workflow.md","reason":"Existing in_progress implementation-peer flow and durable task artifacts; approved direct-main task does not need another planning gate."}
+{"file":".trellis/spec/guides/cross-layer-thinking-guide.md","reason":"Keep preservation, exact-SHA publication, consumer compatibility and target ownership boundaries explicit."}
+{"file":".trellis/tasks/11-26-github-cloud-migration/prd.md","reason":"Current operative approved-decision summary and scope: in_progress/main, retained branches, excluded dv ancestry, deferred native work and no repeated approval wait."}
+{"file":".trellis/tasks/11-26-github-cloud-migration/design.md","reason":"Current decision precedence, p4 redaction ownership, immutable-SHA gate and target-authorized source-controlled ff-only sync."}
+{"file":".trellis/tasks/11-26-github-cloud-migration/research/README.md","reason":"Current operative policy/decisions and new receipt index; historical reports are not operative merge/native/cleanup instructions."}
+{"file":".trellis/tasks/11-26-github-cloud-migration/research/branches-disposition.md","reason":"Current per-branch retention/no-replay disposition and source main fast-forward receipt; verify against final metadata."}
+{"file":".trellis/tasks/11-26-github-cloud-migration/research/dv-pi-a-sanitized.md","reason":"Sanitized cancellation finding only; original sensitive dv/pi-a ancestry must stay excluded and privately preserved."}
+{"file":".trellis/tasks/11-26-github-cloud-migration/research/branches.md","reason":"Historical full worktree/support inventory and scratch provenance; superseded merge/cleanup proposals are not authorization."}
+{"file":".trellis/tasks/11-26-github-cloud-migration/research/unified-branches.md","reason":"Historical full-SHA ledger and private-ancestry warning; retain every branch without history-only merges."}
+{"file":".trellis/tasks/11-26-github-cloud-migration/research/full-candidate-scan.md","reason":"Initial full-tree findings and locked payload classification; overlay digest is stale after edits and final candidate needs a fresh scan."}
+{"file":".trellis/tasks/11-26-github-cloud-migration/research/cleanup-procedure.md","reason":"Current inventory-only cleanup/retention procedure; no deletion, worktree retirement or mutation of five WSL roots."}
+{"file":".trellis/tasks/11-26-github-cloud-migration/research/unified-cloud.md","reason":"Dated run/job/artifact identities, exact 2026-12-05 expiry and six-platform gaps; no native implementation or six-platform acceptance now."}
+{"file":".trellis/tasks/11-26-github-cloud-migration/research/hygiene.md","reason":"Historical schema-2/API-3 lock and seven payload compatibility boundary; hydration/removal recommendations are deferred."}
+{"file":".trellis/tasks/11-26-github-cloud-migration/research/coordination.md","reason":"Historical app/core ownership, pinned consumer contract and producer-plus-consumer prerequisite for future promotion."}
+{"file":".trellis/tasks/11-27-native-api3-immutable-hydration/prd.md","reason":"Planning-only downstream follow-up with explicit migration dependency, platform gaps/expiry and no pin promotion before producer AND consumer evidence."}

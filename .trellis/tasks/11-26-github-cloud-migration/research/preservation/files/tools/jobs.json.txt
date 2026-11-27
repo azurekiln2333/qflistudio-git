@@ -1,0 +1,548 @@
+{
+  "total_count": 7,
+  "jobs": [
+    {
+      "id": 135498347424,
+      "run_id": 44506189645,
+      "workflow_name": "Native libraries",
+      "head_branch": "integration/git-ci",
+      "run_url": "https://api.github.com/repos/azurekiln2333/qflistudio-git/actions/runs/44506189645",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVz309M8AAAAfjFSzoA",
+      "head_sha": "27cc315082ae1f85b2e197e015fc11af7bf2cdad",
+      "url": "https://api.github.com/repos/azurekiln2333/qflistudio-git/actions/jobs/135498347424",
+      "html_url": "https://github.com/azurekiln2333/qflistudio-git/actions/runs/44506189645/job/135498347424",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-19T10:29:51Z",
+      "started_at": "2026-11-19T10:29:54Z",
+      "completed_at": "2026-11-19T10:30:43Z",
+      "name": "Host smoke test",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-19T10:29:55Z",
+          "completed_at": "2026-11-19T10:29:55Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-19T10:29:55Z",
+          "completed_at": "2026-11-19T10:29:56Z"
+        },
+        {
+          "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-19T10:29:56Z",
+          "completed_at": "2026-11-19T10:29:57Z"
+        },
+        {
+          "name": "Check CI scripts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-19T10:29:57Z",
+          "completed_at": "2026-11-19T10:30:03Z"
+        },
+        {
+          "name": "Fetch pinned upstream sources",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-19T10:30:03Z",
+          "completed_at": "2026-11-19T10:30:08Z"
+        },
+        {
+          "name": "Build host library",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-19T10:30:08Z",
+          "completed_at": "2026-11-19T10:30:41Z"
+        },
+        {
+          "name": "Run smoke test",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-19T10:30:41Z",
+          "completed_at": "2026-11-19T10:30:41Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-11-19T10:30:41Z",
+          "completed_at": "2026-11-19T10:30:41Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-11-19T10:30:41Z",
+          "completed_at": "2026-11-19T10:30:42Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-11-19T10:30:42Z",
+          "completed_at": "2026-11-19T10:30:42Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/azurekiln2333/qflistudio-git/check-runs/135498347424",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000001347,
+      "runner_name": "GitHub Actions 1000001347",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 135498820123,
+      "run_id": 44506189645,
+      "workflow_name": "Native libraries",
+      "head_branch": "integration/git-ci",
+      "run_url": "https://api.github.com/repos/azurekiln2333/qflistudio-git/actions/runs/44506189645",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVz309M8AAAAfjFvqGw",
+      "head_sha": "27cc315082ae1f85b2e197e015fc11af7bf2cdad",
+      "url": "https://api.github.com/repos/azurekiln2333/qflistudio-git/actions/jobs/135498820123",
+      "html_url": "https://github.com/azurekiln2333/qflistudio-git/actions/runs/44506189645/job/135498820123",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-19T10:30:44Z",
+      "started_at": "2026-11-19T10:30:46Z",
+      "completed_at": "2026-11-19T10:32:42Z",
+      "name": "Android (3 ABIs)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-19T10:30:47Z",
+          "completed_at": "2026-11-19T10:30:48Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-19T10:30:48Z",
+          "completed_at": "2026-11-19T10:30:49Z"
+        },
+        {
+          "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-19T10:30:49Z",
+          "completed_at": "2026-11-19T10:30:49Z"
+        },
+        {
+          "name": "Install pinned Android NDK",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-19T10:30:49Z",
+          "completed_at": "2026-11-19T10:31:14Z"
+        },
+        {
+          "name": "Fetch pinned upstream sources",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-19T10:31:14Z",
+          "completed_at": "2026-11-19T10:31:20Z"
+        },
+        {
+          "name": "Build Android libraries",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-19T10:31:20Z",
+          "completed_at": "2026-11-19T10:32:37Z"
+        },
+        {
+          "name": "Collect and check Android artifacts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-19T10:32:37Z",
+          "completed_at": "2026-11-19T10:32:38Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-11-19T10:32:38Z",
+          "completed_at": "2026-11-19T10:32:39Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-11-19T10:32:39Z",
+          "completed_at": "2026-11-19T10:32:39Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-11-19T10:32:39Z",
+          "completed_at": "2026-11-19T10:32:40Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-11-19T10:32:40Z",
+          "completed_at": "2026-11-19T10:32:40Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/azurekiln2333/qflistudio-git/check-runs/135498820123",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000001349,
+      "runner_name": "GitHub Actions 1000001349",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 135498820152,
+      "run_id": 44506189645,
+      "workflow_name": "Native libraries",
+      "head_branch": "integration/git-ci",
+      "run_url": "https://api.github.com/repos/azurekiln2333/qflistudio-git/actions/runs/44506189645",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVz309M8AAAAfjFvqOA",
+      "head_sha": "27cc315082ae1f85b2e197e015fc11af7bf2cdad",
+      "url": "https://api.github.com/repos/azurekiln2333/qflistudio-git/actions/jobs/135498820152",
+      "html_url": "https://github.com/azurekiln2333/qflistudio-git/actions/runs/44506189645/job/135498820152",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "created_at": "2026-11-19T10:30:44Z",
+      "started_at": "2026-11-19T10:30:44Z",
+      "completed_at": "2026-11-19T10:45:46Z",
+      "name": "iOS (device and simulator)",
+      "steps": [
+
+      ],
+      "check_run_url": "https://api.github.com/repos/azurekiln2333/qflistudio-git/check-runs/135498820152",
+      "labels": [
+        "macos-15"
+      ],
+      "runner_id": 0,
+      "runner_name": "",
+      "runner_group_id": 0,
+      "runner_group_name": ""
+    },
+    {
+      "id": 135498820254,
+      "run_id": 44506189645,
+      "workflow_name": "Native libraries",
+      "head_branch": "integration/git-ci",
+      "run_url": "https://api.github.com/repos/azurekiln2333/qflistudio-git/actions/runs/44506189645",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVz309M8AAAAfjFvqng",
+      "head_sha": "27cc315082ae1f85b2e197e015fc11af7bf2cdad",
+      "url": "https://api.github.com/repos/azurekiln2333/qflistudio-git/actions/jobs/135498820254",
+      "html_url": "https://github.com/azurekiln2333/qflistudio-git/actions/runs/44506189645/job/135498820254",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-19T10:30:44Z",
+      "started_at": "2026-11-19T10:30:47Z",
+      "completed_at": "2026-11-19T10:32:55Z",
+      "name": "OpenHarmony (2 ABIs)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-19T10:30:48Z",
+          "completed_at": "2026-11-19T10:30:51Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-19T10:30:51Z",
+          "completed_at": "2026-11-19T10:30:57Z"
+        },
+        {
+          "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-19T10:30:57Z",
+          "completed_at": "2026-11-19T10:30:57Z"
+        },
+        {
+          "name": "Install checksum-pinned OpenHarmony SDK",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-19T10:30:57Z",
+          "completed_at": "2026-11-19T10:32:08Z"
+        },
+        {
+          "name": "Fetch pinned upstream sources",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-19T10:32:08Z",
+          "completed_at": "2026-11-19T10:32:13Z"
+        },
+        {
+          "name": "Build OpenHarmony libraries",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-19T10:32:13Z",
+          "completed_at": "2026-11-19T10:32:48Z"
+        },
+        {
+          "name": "Collect and check OpenHarmony artifacts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-19T10:32:48Z",
+          "completed_at": "2026-11-19T10:32:49Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-11-19T10:32:49Z",
+          "completed_at": "2026-11-19T10:32:51Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-11-19T10:32:51Z",
+          "completed_at": "2026-11-19T10:32:51Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-11-19T10:32:51Z",
+          "completed_at": "2026-11-19T10:32:51Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-11-19T10:32:51Z",
+          "completed_at": "2026-11-19T10:32:52Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/azurekiln2333/qflistudio-git/check-runs/135498820254",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000001350,
+      "runner_name": "GitHub Actions 1000001350",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 135499890299,
+      "run_id": 44506189645,
+      "workflow_name": "Native libraries",
+      "head_branch": "integration/git-ci",
+      "run_url": "https://api.github.com/repos/azurekiln2333/qflistudio-git/actions/runs/44506189645",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVz309M8AAAAfjGw-ew",
+      "head_sha": "27cc315082ae1f85b2e197e015fc11af7bf2cdad",
+      "url": "https://api.github.com/repos/azurekiln2333/qflistudio-git/actions/jobs/135499890299",
+      "html_url": "https://github.com/azurekiln2333/qflistudio-git/actions/runs/44506189645/job/135499890299",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-19T10:32:43Z",
+      "started_at": "2026-11-19T10:32:45Z",
+      "completed_at": "2026-11-19T10:36:44Z",
+      "name": "Example Android APK",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-19T10:32:46Z",
+          "completed_at": "2026-11-19T10:32:48Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-19T10:32:48Z",
+          "completed_at": "2026-11-19T10:32:53Z"
+        },
+        {
+          "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-19T10:32:53Z",
+          "completed_at": "2026-11-19T10:32:53Z"
+        },
+        {
+          "name": "Run subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-19T10:32:53Z",
+          "completed_at": "2026-11-19T10:33:43Z"
+        },
+        {
+          "name": "Run actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-19T10:33:43Z",
+          "completed_at": "2026-11-19T10:33:44Z"
+        },
+        {
+          "name": "Import Android libraries into the plugin",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-19T10:33:44Z",
+          "completed_at": "2026-11-19T10:33:45Z"
+        },
+        {
+          "name": "Build example APK",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-19T10:33:45Z",
+          "completed_at": "2026-11-19T10:36:42Z"
+        },
+        {
+          "name": "Post Run subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-11-19T10:36:42Z",
+          "completed_at": "2026-11-19T10:36:42Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-11-19T10:36:42Z",
+          "completed_at": "2026-11-19T10:36:42Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-11-19T10:36:42Z",
+          "completed_at": "2026-11-19T10:36:42Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-11-19T10:36:42Z",
+          "completed_at": "2026-11-19T10:36:42Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/azurekiln2333/qflistudio-git/check-runs/135499890299",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000001351,
+      "runner_name": "GitHub Actions 1000001351",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 135506759627,
+      "run_id": 44506189645,
+      "workflow_name": "Native libraries",
+      "head_branch": "integration/git-ci",
+      "run_url": "https://api.github.com/repos/azurekiln2333/qflistudio-git/actions/runs/44506189645",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVz309M8AAAAfjNUPyw",
+      "head_sha": "27cc315082ae1f85b2e197e015fc11af7bf2cdad",
+      "url": "https://api.github.com/repos/azurekiln2333/qflistudio-git/actions/jobs/135506759627",
+      "html_url": "https://github.com/azurekiln2333/qflistudio-git/actions/runs/44506189645/job/135506759627",
+      "status": "completed",
+      "conclusion": "skipped",
+      "created_at": "2026-11-19T10:45:46Z",
+      "started_at": "2026-11-19T10:45:46Z",
+      "completed_at": "2026-11-19T10:45:46Z",
+      "name": "Publish release artifacts",
+      "steps": [
+
+      ],
+      "check_run_url": "https://api.github.com/repos/azurekiln2333/qflistudio-git/check-runs/135506759627",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": null,
+      "runner_name": null,
+      "runner_group_id": null,
+      "runner_group_name": null
+    },
+    {
+      "id": 135506761117,
+      "run_id": 44506189645,
+      "workflow_name": "Native libraries",
+      "head_branch": "integration/git-ci",
+      "run_url": "https://api.github.com/repos/azurekiln2333/qflistudio-git/actions/runs/44506189645",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVz309M8AAAAfjNUVnQ",
+      "head_sha": "27cc315082ae1f85b2e197e015fc11af7bf2cdad",
+      "url": "https://api.github.com/repos/azurekiln2333/qflistudio-git/actions/jobs/135506761117",
+      "html_url": "https://github.com/azurekiln2333/qflistudio-git/actions/runs/44506189645/job/135506761117",
+      "status": "completed",
+      "conclusion": "skipped",
+      "created_at": "2026-11-19T10:45:46Z",
+      "started_at": "2026-11-19T10:45:46Z",
+      "completed_at": "2026-11-19T10:45:46Z",
+      "name": "Example iOS simulator build and test",
+      "steps": [
+
+      ],
+      "check_run_url": "https://api.github.com/repos/azurekiln2333/qflistudio-git/check-runs/135506761117",
+      "labels": [
+        "macos-15"
+      ],
+      "runner_id": null,
+      "runner_name": null,
+      "runner_group_id": null,
+      "runner_group_name": null
+    }
+  ]
+}

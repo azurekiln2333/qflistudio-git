@@ -1,0 +1,12 @@
+diff --git a/native/src/qfli_git.c b/native/src/qfli_git.c
+index b03c473..3ab7a24 100644
+--- a/native/src/qfli_git.c
++++ b/native/src/qfli_git.c
+@@ -1191,6 +1212,7 @@ int qg_status_json(qg_repo *repo, char **out_json, qg_error *err)
+ 	qg_buffer buffer;
+ 	size_t count;
+ 	size_t index;
++	int first = 1;
+ 	int rc = 0;
+ 
+ 	if (repo == NULL || out_json == NULL)

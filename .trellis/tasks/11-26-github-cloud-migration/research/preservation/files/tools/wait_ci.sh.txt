@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Waits for the latest native.yml run on a ref to finish, then prints job results.
+# Usage: wait_ci.sh <branch-or-tag> [head_sha]
+REPO=azurekiln2333/qflistudio-git
+REF="$1"; SHA="${2:-}"
+API=https://api.github.com/repos/$REPO
+for i in $(seq 1 80); do
+  runs=$(curl -fsS "$API/actions/runs?branch=$REF&per_page=5" 2>/dev/null) || { sleep 180; continue; }
+  line=$(echo "$runs" | python -c "import json,sys
+d=json.load(sys.stdin); sha=sys.argv[1]
+for r in d.get('workflow_runs',[]):
+    if sha and r['head_sha']!=sha: continue
+    print(r['id'], r['status'], r.get('conclusion'), r['head_sha'][:7], r['html_url']); break" "$SHA")
+  if [ -n "$line" ]; then
+    set -- $line
+    if [ "$2" = "completed" ]; then
+      echo "RUN $1 $3 $4 $5"
+      curl -fsS "$API/actions/runs/$1/jobs?per_page=50" | python -c "import json,sys
+for j in json.load(sys.stdin)['jobs']:
+    bad=[s['name'] for s in j.get('steps',[]) if s.get('conclusion')=='failure']
+    print(' ', j['name'], j.get('conclusion'), ('failed step: '+', '.join(bad)) if bad else '')"
+      exit 0
+    fi
+  fi
+  sleep 180
+done
+echo "TIMEOUT waiting for CI on $REF"; exit 1

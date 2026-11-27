@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Local helper: build the smoke test as an Android arm64 binary and run it on the
+# attached device. Not used by CI.
+set -euo pipefail
+
+SDK="/d/ProgramData/Android/Sdk"
+NDK="$SDK/ndk/28.2.13676358"
+ROOT="/d/MyNewProjects/_wt/qfli_git/fx-a"
+BUILD="$ROOT/native/build/android-arm64-v8a/smoke"
+OUT="$ROOT/native/build/android-arm64-v8a/smoke-out"
+
+export PATH="$SDK/cmake/3.22.1/bin:$PATH"
+
+cd "$ROOT"
+
+cmake -S native -B "$BUILD" -G Ninja \
+	-DCMAKE_BUILD_TYPE=Release \
+	-DCMAKE_TOOLCHAIN_FILE="$NDK/build/cmake/android.toolchain.cmake" \
+	-DANDROID_ABI=arm64-v8a \
+	-DANDROID_PLATFORM=android-24 \
+	-DQFLI_GIT_BUILD_SMOKE=ON \
+	-DQFLI_GIT_MBEDTLS_ROOT="$ROOT/native/build/stage/android-arm64-v8a/mbedtls" \
+	-DQFLI_GIT_OUTPUT_DIR="$OUT"
+
+cmake --build "$BUILD" --target qfli_git_smoke
+
+ADB="$SDK/platform-tools/adb.exe"
+export MSYS_NO_PATHCONV=1
+export MSYS2_ARG_CONV_EXCL='*'
+"$ADB" push "$(cygpath -w "$OUT/qfli_git_smoke")" /data/local/tmp/ >/dev/null
+"$ADB" push "$(cygpath -w "$OUT/libqfli_git.so")" /data/local/tmp/ >/dev/null
+"$ADB" push "$(cygpath -w "$ROOT/assets/cacert.pem")" /data/local/tmp/cacert.pem >/dev/null
+
+echo "== running on device"
+set +e
+"$ADB" shell "chmod 755 /data/local/tmp/qfli_git_smoke; cd /data/local/tmp && TMPDIR=/data/local/tmp LD_LIBRARY_PATH=/data/local/tmp ./qfli_git_smoke /data/local/tmp/cacert.pem"
+echo "exit=$?"

@@ -1,0 +1,28 @@
+{
+  "id": "native-api3-immutable-hydration",
+  "name": "native-api3-immutable-hydration",
+  "title": "API 3 immutable native publication and cloud hydration",
+  "description": "Planning-only follow-up after GitHub cloud migration/handoff: immutable API 3 publication, read-only hydration and exact producer plus downstream consumer evidence before any reviewed pin promotion or payload removal.",
+  "status": "planning",
+  "branch": null,
+  "base_branch": "main",
+  "completedAt": null,
+  "commit": null,
+  "pr_url": null,
+  "priority": "P2",
+  "creator": "lcy",
+  "assignee": "lcy",
+  "createdAt": "2026-11-27",
+  "notes": "Created by approved 2026-11-27 decision at D:/MyNewProjects/_orchestra/decisions/qflistudio-git.md. Depends on completion/parity and target handoff of .trellis/tasks/11-26-github-cloud-migration; migration does not depend on this follow-up. Keep current core/plugin/app pins, schema-2/API-3 lock, CA, seven libraries and three locked plists unchanged. PRD preserves exact 2026-12-05 artifact expiry and six-platform gaps. Producer AND downstream consumer exact-candidate cloud evidence must pass before separately reviewed pin promotion/payload removal. Planning only: no activation, implementation or completion implied.",
+  "relatedFiles": [
+    ".trellis/tasks/11-26-github-cloud-migration/task.json",
+    ".trellis/tasks/11-26-github-cloud-migration/research/README.md",
+    ".trellis/tasks/11-26-github-cloud-migration/research/unified-cloud.md",
+    ".trellis/tasks/11-26-github-cloud-migration/research/coordination.md"
+  ],
+  "meta": {
+    "approved_decision": "D:/MyNewProjects/_orchestra/decisions/qflistudio-git.md",
+    "depends_on": ".trellis/tasks/11-26-github-cloud-migration",
+    "activation_gate": "Migration publication/parity/handoff complete, then review follow-up planning artifacts before task start."
+  }
+}

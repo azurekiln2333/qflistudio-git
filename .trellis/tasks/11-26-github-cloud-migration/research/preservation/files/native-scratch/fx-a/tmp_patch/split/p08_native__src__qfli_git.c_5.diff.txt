@@ -1,0 +1,16 @@
+diff --git a/native/src/qfli_git.c b/native/src/qfli_git.c
+index b03c473..3ab7a24 100644
+--- a/native/src/qfli_git.c
++++ b/native/src/qfli_git.c
+@@ -923,6 +930,11 @@ int qg_merge(qg_repo *repo, const char *branch, const char *name, const char *em
+ 		if (rc < 0)
+ 			return rc;
+ 
++		/* git_merge wrote MERGE_HEAD; the commit above ends the merge. */
++		rc = git_repository_state_cleanup(repo->repo);
++		if (rc < 0)
++			return qg_error_libgit2(err, rc);
++
+ 		*out_result = 2;
+ 		qg_oid_out(out_oid, &oid);
+ 		return 0;

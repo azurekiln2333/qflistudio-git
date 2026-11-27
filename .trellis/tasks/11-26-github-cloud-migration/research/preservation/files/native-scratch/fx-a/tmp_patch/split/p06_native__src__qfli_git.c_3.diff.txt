@@ -1,0 +1,18 @@
+diff --git a/native/src/qfli_git.c b/native/src/qfli_git.c
+index b03c473..3ab7a24 100644
+--- a/native/src/qfli_git.c
++++ b/native/src/qfli_git.c
+@@ -906,6 +908,13 @@ int qg_merge(qg_repo *repo, const char *branch, const char *name, const char *em
+ 		git_commit *commit = NULL;
+ 		git_oid oid;
+ 		char message[512];
++		int written;
++
++		written = snprintf(message, sizeof(message), "Merge branch '%s'", branch);
++		if (written < 0 || (size_t)written >= sizeof(message)) {
++			git_annotated_commit_free(theirs);
++			return qg_invalid(err, "branch name is too long");
++		}
+ 
+ 		rc = git_commit_lookup(&commit, repo->repo, target_id);
+ 		if (rc < 0) {

@@ -1,0 +1,12 @@
+diff --git a/native/test/smoke.c b/native/test/smoke.c
+index e2ed023..b130afc 100644
+--- a/native/test/smoke.c
++++ b/native/test/smoke.c
+@@ -201,6 +201,7 @@ static int test_local(const char *root)
+ 	char work[PATH_SIZE];
+ 	char verify[PATH_SIZE];
+ 	char file[PATH_SIZE];
++	char other[PATH_SIZE];
+ 	char branch[128];
+ 	char merge_oid[41];
+ 	char pushed_oid[41];

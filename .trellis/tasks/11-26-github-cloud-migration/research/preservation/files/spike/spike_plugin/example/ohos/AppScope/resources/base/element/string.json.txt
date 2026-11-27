@@ -1,0 +1,8 @@
+{
+  "string": [
+    {
+      "name": "app_name",
+      "value": "spike_plugin_example"
+    }
+  ]
+}

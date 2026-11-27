@@ -1,0 +1,159 @@
+[
+  {
+    "worktree": "D:/MyNewProjects/qfli_git",
+    "checked_at": "2026-11-27T15:08:25.7609297+08:00",
+    "head": "697291a27818612ae9dc53d83d4f99fa5887908e",
+    "normal_status": [
+      " M AGENTS.md",
+      "?? .trellis/spec/backend/cloud-execution.md",
+      "?? .trellis/tasks/11-26-github-cloud-migration/check.jsonl",
+      "?? .trellis/tasks/11-26-github-cloud-migration/design.md",
+      "?? .trellis/tasks/11-26-github-cloud-migration/implement.jsonl",
+      "?? .trellis/tasks/11-26-github-cloud-migration/implement.md",
+      "?? .trellis/tasks/11-26-github-cloud-migration/prd.md",
+      "?? .trellis/tasks/11-26-github-cloud-migration/research/branches-disposition.md",
+      "?? .trellis/tasks/11-26-github-cloud-migration/research/branches.md",
+      "?? .trellis/tasks/11-26-github-cloud-migration/research/ci.md",
+      "?? .trellis/tasks/11-26-github-cloud-migration/research/coordination.md",
+      "?? .trellis/tasks/11-26-github-cloud-migration/research/dv-pi-a-sanitized.md",
+      "?? .trellis/tasks/11-26-github-cloud-migration/research/full-candidate-scan.md",
+      "?? .trellis/tasks/11-26-github-cloud-migration/research/hygiene.md",
+      "?? .trellis/tasks/11-26-github-cloud-migration/research/migration-cleanup.md",
+      "?? .trellis/tasks/11-26-github-cloud-migration/research/planning-review.md",
+      "?? .trellis/tasks/11-26-github-cloud-migration/research/unified-branches.md",
+      "?? .trellis/tasks/11-26-github-cloud-migration/research/unified-cloud.md",
+      "?? .trellis/tasks/11-26-github-cloud-migration/research/unified-push-gate.md",
+      "?? .trellis/tasks/11-26-github-cloud-migration/research/unified-target-cleanup.md",
+      "?? .trellis/tasks/11-26-github-cloud-migration/task.json",
+      "?? .trellis/tasks/11-27-native-api3-immutable-hydration/check.jsonl",
+      "?? .trellis/tasks/11-27-native-api3-immutable-hydration/implement.jsonl",
+      "?? .trellis/tasks/11-27-native-api3-immutable-hydration/prd.md",
+      "?? .trellis/tasks/11-27-native-api3-immutable-hydration/task.json"
+    ],
+    "ignored_trellis_count": 22,
+    "ignored_trellis_classification": "22 ignored paths: 1 developer identity, 2 session pointers, 19 Python bytecode; machine/runtime only, no ignored task/journal/report"
+  },
+  {
+    "worktree": "D:/MyNewProjects/_wt/qfli_git/dv-a",
+    "checked_at": "2026-11-27T15:08:25.9210392+08:00",
+    "head": "26f719f05387ed3e4dcf43d73d603f90fe1b2e8d",
+    "normal_status": [],
+    "ignored_trellis_count": 0,
+    "ignored_trellis_classification": "No ignored Trellis paths"
+  },
+  {
+    "worktree": "D:/MyNewProjects/_wt/qfli_git/fx-a",
+    "checked_at": "2026-11-27T15:08:26.0484611+08:00",
+    "head": "4ebbefcbaa79be14e7403f9d7ee7e1a359bcbde3",
+    "normal_status": [],
+    "ignored_trellis_count": 0,
+    "ignored_trellis_classification": "No ignored Trellis paths"
+  },
+  {
+    "worktree": "D:/MyNewProjects/_wt/qfli_git/fx-b",
+    "checked_at": "2026-11-27T15:08:26.1763533+08:00",
+    "head": "9dfd09eacc569dc8278e927b0597266e31fdbf3d",
+    "normal_status": [],
+    "ignored_trellis_count": 0,
+    "ignored_trellis_classification": "No ignored Trellis paths"
+  },
+  {
+    "worktree": "D:/MyNewProjects/_wt/qfli_git/fx-c",
+    "checked_at": "2026-11-27T15:08:49.4492924+08:00",
+    "head": "29195f87111e9be25468d7e57ebb74f148cfe19b",
+    "normal_status": [],
+    "ignored_trellis_count": 0,
+    "ignored_trellis_classification": "No ignored Trellis paths"
+  },
+  {
+    "worktree": "D:/MyNewProjects/_wt/qfli_git/fx-d",
+    "checked_at": "2026-11-27T15:08:49.5919934+08:00",
+    "head": "cff1edb66d909eb27d5952901e18abcf735a4340",
+    "normal_status": [],
+    "ignored_trellis_count": 0,
+    "ignored_trellis_classification": "No ignored Trellis paths"
+  },
+  {
+    "worktree": "D:/MyNewProjects/_wt/qfli_git/integration",
+    "checked_at": "2026-11-27T15:08:49.7364252+08:00",
+    "head": "89e656bd2c9f879c4fc7e6a0a343e17dc7d0f84a",
+    "normal_status": [],
+    "ignored_trellis_count": 0,
+    "ignored_trellis_classification": "No ignored Trellis paths"
+  },
+  {
+    "worktree": "D:/MyNewProjects/_wt/qfli_git/pi-a",
+    "checked_at": "2026-11-27T15:08:49.8595764+08:00",
+    "head": "c5bd21991d800be87b1b3b2871fe751e1bc92721",
+    "normal_status": [],
+    "ignored_trellis_count": 0,
+    "ignored_trellis_classification": "No ignored Trellis paths"
+  },
+  {
+    "worktree": "D:/MyNewProjects/_wt/qfli_git/pi-b",
+    "checked_at": "2026-11-27T15:08:50.014747+08:00",
+    "head": "6d18e9f30578448f5ed60f1f4485a273c4461ae5",
+    "normal_status": [],
+    "ignored_trellis_count": 0,
+    "ignored_trellis_classification": "No ignored Trellis paths"
+  },
+  {
+    "worktree": "D:/MyNewProjects/_wt/qfli_git/pi-c",
+    "checked_at": "2026-11-27T15:08:50.1748135+08:00",
+    "head": "362d2521401f5b58d56e2b58c073e6d57410463a",
+    "normal_status": [
+      "?? assets/cacert.pem",
+      "?? pubspec.lock"
+    ],
+    "ignored_trellis_count": 0,
+    "ignored_trellis_classification": "No ignored Trellis paths"
+  },
+  {
+    "worktree": "D:/MyNewProjects/_wt/qfli_git/pi-d",
+    "checked_at": "2026-11-27T15:09:11.4063196+08:00",
+    "head": "d5097f4dc157504ac5c633f81e7dbe11c2522f19",
+    "normal_status": [],
+    "ignored_trellis_count": 0,
+    "ignored_trellis_classification": "No ignored Trellis paths"
+  },
+  {
+    "worktree": "D:/MyNewProjects/_wt/qfli_git/xc-a",
+    "checked_at": "2026-11-27T15:09:11.5444673+08:00",
+    "head": "42c81d86b91664fb3a1b5642deff47b33d003402",
+    "normal_status": [],
+    "ignored_trellis_count": 0,
+    "ignored_trellis_classification": "No ignored Trellis paths"
+  },
+  {
+    "worktree": "D:/MyNewProjects/_wt/qfli_git/xc-b",
+    "checked_at": "2026-11-27T15:09:11.6674076+08:00",
+    "head": "020236f4c6232def180eabb2974e15f7669e2ea1",
+    "normal_status": [],
+    "ignored_trellis_count": 0,
+    "ignored_trellis_classification": "No ignored Trellis paths"
+  },
+  {
+    "worktree": "D:/MyNewProjects/_wt/qfli_git/xc-c",
+    "checked_at": "2026-11-27T15:09:11.7894346+08:00",
+    "head": "4f71d98dd4d02c122ed1fe464f2be34a92ef5a73",
+    "normal_status": [],
+    "ignored_trellis_count": 0,
+    "ignored_trellis_classification": "No ignored Trellis paths"
+  },
+  {
+    "worktree": "D:/MyNewProjects/_wt/qfli_git/xc-d",
+    "checked_at": "2026-11-27T15:09:11.917401+08:00",
+    "head": "057291768808f86d07614da7a688a5f08c595fa9",
+    "normal_status": [],
+    "ignored_trellis_count": 0,
+    "ignored_trellis_classification": "No ignored Trellis paths"
+  },
+  {
+    "worktree": "D:/MyNewProjects/_wt/studio-git-integration/qfli_git",
+    "checked_at": "2026-11-27T15:09:12.043973+08:00",
+    "head": "697291a27818612ae9dc53d83d4f99fa5887908e",
+    "normal_status": [],
+    "ignored_trellis_count": 0,
+    "ignored_trellis_classification": "No ignored Trellis paths"
+  }
+]

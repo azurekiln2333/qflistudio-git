@@ -1,0 +1,27 @@
+param(
+  [string]$SdkRoot = "D:/ProgramFiles/Huawei/DevEco Studio/sdk/default/openharmony/native"
+)
+$ErrorActionPreference = "Stop"
+$spike = Split-Path -Parent $PSScriptRoot
+$clang = Join-Path $SdkRoot "llvm/bin/clang.exe"
+$sysroot = Join-Path $SdkRoot "sysroot"
+$src = Join-Path $spike "native/qfli_git_spike.c"
+
+$common = @("-shared", "-fPIC", "-O2", "-fvisibility=hidden", "-fuse-ld=lld",
+  "-Wl,-z,max-page-size=16384", "-Wl,-z,common-page-size=16384",
+  "-Wl,-soname,libqfli_git.so")
+
+$targets = @(
+  @{ triple = "aarch64-linux-ohos"; abi = "arm64-v8a" },
+  @{ triple = "x86_64-linux-ohos"; abi = "x86_64" }
+)
+
+foreach ($t in $targets) {
+  $outDir = Join-Path $spike "out/$($t.abi)"
+  New-Item -ItemType Directory -Force -Path $outDir | Out-Null
+  $out = Join-Path $outDir "libqfli_git.so"
+  $argList = @("--target=$($t.triple)", "--sysroot=$sysroot") + $common + @("-o", $out, $src)
+  & $clang @argList
+  if ($LASTEXITCODE -ne 0) { throw "clang failed for $($t.abi)" }
+  Write-Host "built $out"
+}

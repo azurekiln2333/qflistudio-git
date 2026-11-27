@@ -1,0 +1,308 @@
+[
+  {
+    "source_relative": "spike/spike_plugin/example/.gitignore",
+    "equality": "exact current-main blob",
+    "blob": "3820a95c65c3e5983cc66d481e2e68706a750090",
+    "main_path": "example/.gitignore"
+  },
+  {
+    "source_relative": "spike/spike_plugin/example/analysis_options.yaml",
+    "equality": "exact current-main blob",
+    "blob": "0d2902135caece481a035652d88970c80e29cc7e",
+    "main_path": "example/analysis_options.yaml"
+  },
+  {
+    "source_relative": "spike/spike_plugin/example/android/.gitignore",
+    "equality": "exact current-main blob",
+    "blob": "be3943c96d8eed92e2a329ce8327616d5e7dc440",
+    "main_path": "example/android/.gitignore"
+  },
+  {
+    "source_relative": "spike/spike_plugin/example/android/app/src/debug/AndroidManifest.xml",
+    "equality": "exact current-main blob",
+    "blob": "399f6981d5d35475eb18e6068ae67cdd7c731978",
+    "main_path": "example/android/app/src/debug/AndroidManifest.xml; example/android/app/src/profile/AndroidManifest.xml"
+  },
+  {
+    "source_relative": "spike/spike_plugin/example/android/app/src/main/res/drawable-v21/launch_background.xml",
+    "equality": "exact current-main blob",
+    "blob": "f74085f3f6a2b995f8ad1f9ff7b2c46dc118a9e0",
+    "main_path": "example/android/app/src/main/res/drawable-v21/launch_background.xml"
+  },
+  {
+    "source_relative": "spike/spike_plugin/example/android/app/src/main/res/drawable/launch_background.xml",
+    "equality": "exact current-main blob",
+    "blob": "304732f8842013497e14bd02f67a55f2614fb8f7",
+    "main_path": "example/android/app/src/main/res/drawable/launch_background.xml"
+  },
+  {
+    "source_relative": "spike/spike_plugin/example/android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
+    "equality": "exact current-main blob",
+    "blob": "db77bb4b7b0906d62b1847e87f15cdcacf6a4f29",
+    "main_path": "example/android/app/src/main/res/mipmap-hdpi/ic_launcher.png"
+  },
+  {
+    "source_relative": "spike/spike_plugin/example/android/app/src/main/res/mipmap-mdpi/ic_launcher.png",
+    "equality": "exact current-main blob",
+    "blob": "17987b79bb8a35cc66c3c1fd44f5a5526c1b78be",
+    "main_path": "example/android/app/src/main/res/mipmap-mdpi/ic_launcher.png"
+  },
+  {
+    "source_relative": "spike/spike_plugin/example/android/app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+    "equality": "exact current-main blob",
+    "blob": "09d4391482be68e9e4a07fab769b5de337d16eb1",
+    "main_path": "example/android/app/src/main/res/mipmap-xhdpi/ic_launcher.png"
+  },
+  {
+    "source_relative": "spike/spike_plugin/example/android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+    "equality": "exact current-main blob",
+    "blob": "d5f1c8d34e7a88e3f88bea192c3a370d44689c3c",
+    "main_path": "example/android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png"
+  },
+  {
+    "source_relative": "spike/spike_plugin/example/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+    "equality": "exact current-main blob",
+    "blob": "4d6372eebdb28e45604e46eeda8dd24651419bc0",
+    "main_path": "example/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png"
+  },
+  {
+    "source_relative": "spike/spike_plugin/example/android/app/src/main/res/values-night/styles.xml",
+    "equality": "exact current-main blob",
+    "blob": "06952be745f9fa6fa75196e830d9578eb2ee631d",
+    "main_path": "example/android/app/src/main/res/values-night/styles.xml"
+  },
+  {
+    "source_relative": "spike/spike_plugin/example/android/app/src/main/res/values/styles.xml",
+    "equality": "exact current-main blob",
+    "blob": "cb1ef88056edd1caf99a935e434e7ff6943a0ef6",
+    "main_path": "example/android/app/src/main/res/values/styles.xml"
+  },
+  {
+    "source_relative": "spike/spike_plugin/example/android/app/src/profile/AndroidManifest.xml",
+    "equality": "exact current-main blob",
+    "blob": "399f6981d5d35475eb18e6068ae67cdd7c731978",
+    "main_path": "example/android/app/src/debug/AndroidManifest.xml; example/android/app/src/profile/AndroidManifest.xml"
+  },
+  {
+    "source_relative": "spike/spike_plugin/example/android/build.gradle.kts",
+    "equality": "exact current-main blob",
+    "blob": "dbee657bb5b9158516486b3a1b47ef8b6fc72a2a",
+    "main_path": "example/android/build.gradle.kts"
+  },
+  {
+    "source_relative": "spike/spike_plugin/example/android/gradle.properties",
+    "equality": "exact current-main blob",
+    "blob": "fbee1d8cdafcdef3dfd5e228d9cc1688165504a0",
+    "main_path": "example/android/gradle.properties"
+  },
+  {
+    "source_relative": "spike/spike_plugin/example/android/gradle/wrapper/gradle-wrapper.properties",
+    "equality": "exact current-main blob",
+    "blob": "e4ef43fb98df49e4a065ae4c2777f54463bf65b7",
+    "main_path": "example/android/gradle/wrapper/gradle-wrapper.properties"
+  },
+  {
+    "source_relative": "spike/spike_plugin/example/android/settings.gradle.kts",
+    "equality": "exact current-main blob",
+    "blob": "ca7fe065c167b304c620950482ab6349d0ab124a",
+    "main_path": "example/android/settings.gradle.kts"
+  },
+  {
+    "source_relative": "spike/spike_plugin/example/ohos/.gitignore",
+    "equality": "exact current-main blob",
+    "blob": "e32649140581211002e81e849a2a04c93b605ebb",
+    "main_path": "example/ohos/.gitignore"
+  },
+  {
+    "source_relative": "spike/spike_plugin/example/ohos/AppScope/resources/base/media/app_icon.png",
+    "equality": "exact current-main blob",
+    "blob": "ce307a8827bd75456441ceb57d530e4c8d45d36c",
+    "main_path": "example/ohos/AppScope/resources/base/media/app_icon.png; example/ohos/entry/src/main/resources/base/media/icon.png; example/ohos/entry/src/ohosTest/resources/base/media/icon.png"
+  },
+  {
+    "source_relative": "spike/spike_plugin/example/ohos/build-profile.json5",
+    "equality": "exact current-main blob",
+    "blob": "1c112b1a1be6ba7c138b690f189bccbd427c9e64",
+    "main_path": "example/ohos/build-profile.json5"
+  },
+  {
+    "source_relative": "spike/spike_plugin/example/ohos/entry/.gitignore",
+    "equality": "exact current-main blob",
+    "blob": "5254b880d9bc9c95f2c95e46a958845bdc3ab470",
+    "main_path": "example/ohos/entry/.gitignore"
+  },
+  {
+    "source_relative": "spike/spike_plugin/example/ohos/entry/build-profile.json5",
+    "equality": "exact current-main blob",
+    "blob": "6de31ee2243926392c90c572c00a052f7c3fa9e9",
+    "main_path": "example/ohos/entry/build-profile.json5"
+  },
+  {
+    "source_relative": "spike/spike_plugin/example/ohos/entry/hvigorfile.ts",
+    "equality": "exact current-main blob",
+    "blob": "ff3bfe082b896f58e6c5001262ef90ae7fe90093",
+    "main_path": "example/ohos/entry/hvigorfile.ts"
+  },
+  {
+    "source_relative": "spike/spike_plugin/example/ohos/entry/oh-package.json5",
+    "equality": "exact current-main blob",
+    "blob": "854eec208da5f8dccfe8c2ff41b1d9d856059f97",
+    "main_path": "example/ohos/entry/oh-package.json5"
+  },
+  {
+    "source_relative": "spike/spike_plugin/example/ohos/entry/src/main/ets/entryability/EntryAbility.ets",
+    "equality": "exact current-main blob",
+    "blob": "f85a65508a6140721404097998b77be622c93d5d",
+    "main_path": "example/ohos/entry/src/main/ets/entryability/EntryAbility.ets"
+  },
+  {
+    "source_relative": "spike/spike_plugin/example/ohos/entry/src/main/ets/pages/Index.ets",
+    "equality": "exact current-main blob",
+    "blob": "7bb6543fe7ad7539f0167c4fbf56113e101662a1",
+    "main_path": "example/ohos/entry/src/main/ets/pages/Index.ets"
+  },
+  {
+    "source_relative": "spike/spike_plugin/example/ohos/entry/src/main/module.json5",
+    "equality": "exact current-main blob",
+    "blob": "5bd7950ba5343abd89b475921bca8bbbacd3629c",
+    "main_path": "example/ohos/entry/src/main/module.json5"
+  },
+  {
+    "source_relative": "spike/spike_plugin/example/ohos/entry/src/main/resources/base/element/color.json",
+    "equality": "exact current-main blob",
+    "blob": "3c712962da3c2751c2b9ddb53559afcbd2b54a02",
+    "main_path": "example/ohos/entry/src/main/resources/base/element/color.json; example/ohos/entry/src/ohosTest/resources/base/element/color.json"
+  },
+  {
+    "source_relative": "spike/spike_plugin/example/ohos/entry/src/main/resources/base/media/icon.png",
+    "equality": "exact current-main blob",
+    "blob": "ce307a8827bd75456441ceb57d530e4c8d45d36c",
+    "main_path": "example/ohos/AppScope/resources/base/media/app_icon.png; example/ohos/entry/src/main/resources/base/media/icon.png; example/ohos/entry/src/ohosTest/resources/base/media/icon.png"
+  },
+  {
+    "source_relative": "spike/spike_plugin/example/ohos/entry/src/main/resources/base/profile/main_pages.json",
+    "equality": "exact current-main blob",
+    "blob": "1898d94f58d6128ab712be2c68acc7c98e9ab9ce",
+    "main_path": "example/ohos/entry/src/main/resources/base/profile/main_pages.json"
+  },
+  {
+    "source_relative": "spike/spike_plugin/example/ohos/entry/src/ohosTest/ets/test/Ability.test.ets",
+    "equality": "exact current-main blob",
+    "blob": "8abf7f2f44c0e56110df8c09b2524a4ca37bc993",
+    "main_path": "example/ohos/entry/src/ohosTest/ets/test/Ability.test.ets"
+  },
+  {
+    "source_relative": "spike/spike_plugin/example/ohos/entry/src/ohosTest/ets/test/List.test.ets",
+    "equality": "exact current-main blob",
+    "blob": "d766fe249dfc3ada636f27e64d9b64451ce32c93",
+    "main_path": "example/ohos/entry/src/ohosTest/ets/test/List.test.ets"
+  },
+  {
+    "source_relative": "spike/spike_plugin/example/ohos/entry/src/ohosTest/ets/testability/pages/Index.ets",
+    "equality": "exact current-main blob",
+    "blob": "545843d3949e383b7bdd6ebbf5681d28c3e6ef71",
+    "main_path": "example/ohos/entry/src/ohosTest/ets/testability/pages/Index.ets"
+  },
+  {
+    "source_relative": "spike/spike_plugin/example/ohos/entry/src/ohosTest/ets/testability/TestAbility.ets",
+    "equality": "exact current-main blob",
+    "blob": "e3f6e911d3fffba1e1795c60ed1ee4db15b386fd",
+    "main_path": "example/ohos/entry/src/ohosTest/ets/testability/TestAbility.ets"
+  },
+  {
+    "source_relative": "spike/spike_plugin/example/ohos/entry/src/ohosTest/ets/testrunner/OpenHarmonyTestRunner.ts",
+    "equality": "exact current-main blob",
+    "blob": "47fc89b4f05bf2efc6e863b8c2569705a4c56fd9",
+    "main_path": "example/ohos/entry/src/ohosTest/ets/testrunner/OpenHarmonyTestRunner.ts"
+  },
+  {
+    "source_relative": "spike/spike_plugin/example/ohos/entry/src/ohosTest/module.json5",
+    "equality": "exact current-main blob",
+    "blob": "3b02a75a22d44e7ed129f102197a3050a8f922be",
+    "main_path": "example/ohos/entry/src/ohosTest/module.json5"
+  },
+  {
+    "source_relative": "spike/spike_plugin/example/ohos/entry/src/ohosTest/resources/base/element/color.json",
+    "equality": "exact current-main blob",
+    "blob": "3c712962da3c2751c2b9ddb53559afcbd2b54a02",
+    "main_path": "example/ohos/entry/src/main/resources/base/element/color.json; example/ohos/entry/src/ohosTest/resources/base/element/color.json"
+  },
+  {
+    "source_relative": "spike/spike_plugin/example/ohos/entry/src/ohosTest/resources/base/element/string.json",
+    "equality": "exact current-main blob",
+    "blob": "65d8fa5a7cf54aa3943dcd0214f58d1771bc1f6c",
+    "main_path": "example/ohos/entry/src/ohosTest/resources/base/element/string.json"
+  },
+  {
+    "source_relative": "spike/spike_plugin/example/ohos/entry/src/ohosTest/resources/base/media/icon.png",
+    "equality": "exact current-main blob",
+    "blob": "ce307a8827bd75456441ceb57d530e4c8d45d36c",
+    "main_path": "example/ohos/AppScope/resources/base/media/app_icon.png; example/ohos/entry/src/main/resources/base/media/icon.png; example/ohos/entry/src/ohosTest/resources/base/media/icon.png"
+  },
+  {
+    "source_relative": "spike/spike_plugin/example/ohos/entry/src/ohosTest/resources/base/profile/test_pages.json",
+    "equality": "exact current-main blob",
+    "blob": "b7e7343cacb32ce982a45e76daad86e435e054fe",
+    "main_path": "example/ohos/entry/src/ohosTest/resources/base/profile/test_pages.json"
+  },
+  {
+    "source_relative": "spike/spike_plugin/example/ohos/hvigor/hvigor-config.json5",
+    "equality": "exact current-main blob",
+    "blob": "ad3ecab4a02b30749e4ead70ed4970c7d237a9d6",
+    "main_path": "example/ohos/hvigor/hvigor-config.json5"
+  },
+  {
+    "source_relative": "spike/spike_plugin/example/ohos/hvigorconfig.ts",
+    "equality": "exact current-main blob",
+    "blob": "fc2b208637340e3f7956671c0bf108ae4deb43d1",
+    "main_path": "example/ohos/hvigorconfig.ts"
+  },
+  {
+    "source_relative": "spike/spike_plugin/example/ohos/hvigorfile.ts",
+    "equality": "exact current-main blob",
+    "blob": "a64db460c843b13700bd56d79a4f2e208350d22a",
+    "main_path": "example/ohos/hvigorfile.ts"
+  },
+  {
+    "source_relative": "spike/spike_plugin/ohos/build-profile.json5",
+    "equality": "exact current-main blob",
+    "blob": "79961f96a6fe0507354b7952a378c3be2ae4bfab",
+    "main_path": "ohos/build-profile.json5"
+  },
+  {
+    "source_relative": "spike/spike_plugin/ohos/hvigorfile.ts",
+    "equality": "exact current-main blob",
+    "blob": "42187071482d292588ad40babeda74f7b8d97a23",
+    "main_path": "ohos/hvigorfile.ts"
+  },
+  {
+    "source_relative": "spike/verify-example/analysis_options.yaml",
+    "equality": "exact current-main blob",
+    "blob": "0d2902135caece481a035652d88970c80e29cc7e",
+    "main_path": "example/analysis_options.yaml"
+  },
+  {
+    "source_relative": "spike/verify-example/integration_test/flow_test.dart",
+    "equality": "exact main-ancestry blob",
+    "blob": "97132f38ff4b3e9ab63d09df453b177009da4a7d",
+    "main_path": "example/integration_test/flow_test.dart"
+  },
+  {
+    "source_relative": "spike/verify-example/lib/flow.dart",
+    "equality": "exact main-ancestry blob",
+    "blob": "bf2aafaa569e173ab3d86ac4c3480aeca52703f0",
+    "main_path": "example/lib/flow.dart"
+  },
+  {
+    "source_relative": "spike/verify-example/lib/main.dart",
+    "equality": "exact main-ancestry blob",
+    "blob": "53e9b4d8bfc9163e932ed8d39daee1b9a4d70ec0",
+    "main_path": "example/lib/main.dart"
+  },
+  {
+    "source_relative": "spike/verify-example/test/widget_test.dart",
+    "equality": "exact current-main blob",
+    "blob": "993f622bdd9a49e319148221b84371c3cb34e683",
+    "main_path": "example/test/widget_test.dart"
+  }
+]

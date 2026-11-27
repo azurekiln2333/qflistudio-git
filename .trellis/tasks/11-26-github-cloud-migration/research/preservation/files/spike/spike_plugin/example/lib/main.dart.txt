@@ -1,0 +1,86 @@
+// Spike app: verifies that a prebuilt libqfli_git.so shipped inside the
+// plugin module reaches the HAP / APK and can be opened with dart:ffi.
+import 'dart:ffi';
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+
+typedef _ApiVersionNative = Int32 Function();
+typedef _ApiVersionDart = int Function();
+
+void main() {
+  runApp(const SpikeApp());
+}
+
+class SpikeApp extends StatelessWidget {
+  const SpikeApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const MaterialApp(home: SpikePage());
+  }
+}
+
+class SpikePage extends StatefulWidget {
+  const SpikePage({super.key});
+
+  @override
+  State<SpikePage> createState() => _SpikePageState();
+}
+
+class _SpikePageState extends State<SpikePage> {
+  String _status = 'loading';
+  bool _ok = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _probe();
+  }
+
+  void _probe() {
+    try {
+      final library = DynamicLibrary.open('libqfli_git.so');
+      final version = library.lookupFunction<_ApiVersionNative, _ApiVersionDart>(
+        'qg_api_version',
+      )();
+      debugPrint('SPIKE_PROBE ok qg_api_version=$version');
+      setState(() {
+        _ok = version == 1;
+        _status = 'qg_api_version() = $version';
+      });
+    } catch (error) {
+      debugPrint('SPIKE_PROBE failed $error');
+      setState(() {
+        _ok = false;
+        _status = 'failed: $error';
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('qfli_git packaging spike')),
+      body: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Text('platform: ${Platform.operatingSystem}'),
+            Text('abi: ${Platform.version}'),
+            const SizedBox(height: 12),
+            Text(
+              _status,
+              key: const Key('status'),
+              style: TextStyle(
+                fontSize: 18,
+                color: _ok ? Colors.green.shade800 : Colors.red.shade800,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

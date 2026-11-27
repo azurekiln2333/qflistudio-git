@@ -1,0 +1,38 @@
+{
+  "id": "github-cloud-migration",
+  "name": "github-cloud-migration",
+  "title": "GitHub synchronization, branch preservation and cloud-only migration",
+  "description": "Approved direct-main migration: preserve reviewed source/Trellis progress and all branches, exclude sensitive ancestry, record CI gaps, synchronize the GitHub-only E-drive clone and hand off. API 3 publication/hydration, pin promotion and payload removal are deferred.",
+  "status": "in_progress",
+  "dev_type": null,
+  "scope": null,
+  "package": null,
+  "priority": "P2",
+  "creator": "lcy",
+  "assignee": "lcy",
+  "createdAt": "2026-11-26",
+  "completedAt": null,
+  "branch": "main",
+  "base_branch": "main",
+  "worktree_path": null,
+  "commit": null,
+  "pr_url": null,
+  "subtasks": [],
+  "children": [],
+  "parent": null,
+  "relatedFiles": [
+    "AGENTS.md",
+    ".trellis/tasks/11-26-github-cloud-migration/research/README.md",
+    ".trellis/tasks/11-26-github-cloud-migration/research/branches-disposition.md",
+    ".trellis/tasks/11-26-github-cloud-migration/research/dv-pi-a-sanitized.md",
+    ".trellis/tasks/11-26-github-cloud-migration/research/full-candidate-scan.md",
+    ".trellis/tasks/11-26-github-cloud-migration/research/cleanup-procedure.md",
+    ".trellis/tasks/11-27-native-api3-immutable-hydration/prd.md"
+  ],
+  "notes": "Approved 2026-11-27 at D:/MyNewProjects/_orchestra/decisions/qflistudio-git.md; in_progress directly on main, no PR or repeated approval wait. Retain all branches/worktrees, exclude dv/pi-a ancestry, private-backup originals and publish only reviewed sanitized findings. p4 owns four current-report redactions without rewriting published history. Target w6N:p1 authorized source-controlled ff-only sync after a verified gate push. Keep existing API 3 pins/lock/CA/payloads unchanged; native and six-platform gaps plus exact 2026-12-05 artifact expiry belong in handoff/done notes and the dependent planning follow-up. Final-candidate rescan, parity, CI receipts and target acknowledgement remain coordinator gates; do not mark complete from doc reconciliation.",
+  "meta": {
+    "approved_decision": "D:/MyNewProjects/_orchestra/decisions/qflistudio-git.md",
+    "workflow": "direct-main",
+    "follow_up": ".trellis/tasks/11-27-native-api3-immutable-hydration"
+  }
+}

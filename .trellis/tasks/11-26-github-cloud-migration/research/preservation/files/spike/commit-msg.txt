@@ -1,0 +1,14 @@
+feat(example): add full-flow demo app and ohos packaging research
+
+Add the example Flutter app for android, ios and ohos. It runs the R6.2
+full flow with per-step status, duration and error text, keeps the token
+in memory and cancels running network calls.
+
+Add integration_test/flow_test.dart. It seeds a local repository, clones
+it, commits, branches, merges with a conflict, resolves it by joining both
+sides, creates the merge commit and pushes into a local bare repository.
+
+Add research/ohos-ffi-packaging.md. A plugin HAR packaged under
+ohos/libs/<abi>/ does reach the HAP at libs/<abi>/, so the entry/libs
+fallback is not needed. Record the build commands, HAP and APK contents
+and the signing limitation without a HarmonyOS device.

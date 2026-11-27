@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Waits until every Pi branch has a committed PI_REPORT.md.
+# Exits early if the main tree gets dirty. Nudges idle Pis (gateway 502s).
+export MSYS_NO_PATHCONV=1
+MAIN=D:/MyNewProjects/qfli_git
+declare -A PANE=([a]=w6F:p2 [b]=w6F:p3 [c]=w6F:p4 [d]=w6F:p5)
+declare -A IDLE=([a]=0 [b]=0 [c]=0 [d]=0)
+declare -A NUDGES=([a]=0 [b]=0 [c]=0 [d]=0)
+base=$(git -C "$MAIN" status --porcelain | md5sum)
+
+while true; do
+  if [ "$(git -C "$MAIN" status --porcelain | md5sum)" != "$base" ]; then
+    echo "ALERT main tree changed:"; git -C "$MAIN" status --porcelain | head -20; exit 2
+  fi
+  status=$(herdr pane list 2>/dev/null | python -c "import json,sys
+d=json.load(sys.stdin)
+for p in d['result']['panes']:
+    if p['workspace_id']=='w6F': print(p['pane_id'], p.get('agent_status'))" 2>/dev/null)
+  done_count=0
+  for x in a b c d; do
+    if [ -n "$(git -C "$MAIN" log "wt/pi-$x" --format=%h -- PI_REPORT.md 2>/dev/null | head -1)" ]; then
+      done_count=$((done_count+1)); continue
+    fi
+    st=$(echo "$status" | awk -v p="${PANE[$x]}" '$1==p{print $2}')
+    if [ "$st" = "idle" ] || [ "$st" = "done" ]; then IDLE[$x]=$((IDLE[$x]+1)); else IDLE[$x]=0; fi
+    if [ "${IDLE[$x]}" -ge 3 ]; then
+      if [ "${NUDGES[$x]}" -ge 3 ]; then echo "STUCK pi-$x idle without report after 3 nudges"; exit 3; fi
+      herdr agent prompt "${PANE[$x]}" "Continue executing D:/MyNewProjects/_wt/qfli_git/briefs/pi-$x.md in your worktree. Keep each reply short and write one file per tool call. If you are blocked, write PI_REPORT.md explaining the blocker, commit it, and reply BLOCKED pi-$x." >/dev/null 2>&1
+      NUDGES[$x]=$((NUDGES[$x]+1)); IDLE[$x]=0
+    fi
+  done
+  if [ "$done_count" -eq 4 ]; then
+    echo "ALL DONE"
+    for x in a b c d; do echo "pi-$x: $(git -C "$MAIN" log -1 --format='%h %s' "wt/pi-$x") nudges=${NUDGES[$x]}"; done
+    exit 0
+  fi
+  sleep 60
+done

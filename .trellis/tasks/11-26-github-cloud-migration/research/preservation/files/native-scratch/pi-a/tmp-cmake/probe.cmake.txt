@@ -1,0 +1,6 @@
+set(FOO_LIBRARY "/tmp/does/not/exist/libfoo.a" CACHE FILEPATH "test")
+find_library(FOO_LIBRARY NAMES foo PATHS /tmp/xyz)
+message(STATUS "FOO_LIBRARY=${FOO_LIBRARY}")
+set(BAR_LIBRARY "/tmp/exists/libbar.a" CACHE FILEPATH "test")
+find_library(BAR_LIBRARY NAMES bar PATHS /tmp/xyz)
+message(STATUS "BAR_LIBRARY=${BAR_LIBRARY}")

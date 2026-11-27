@@ -1,0 +1,26 @@
+[
+  {
+    "branch": "xc/pi-a",
+    "blob": "0d37c2bdbddcc0cc4d8220de996c516ea01e37a6",
+    "main_path": ".trellis/tasks/11-19-git-ci-validation/research/cross-check/a-checks-dart.md",
+    "disposition": "already in main; no merge or extra copy"
+  },
+  {
+    "branch": "xc/pi-b",
+    "blob": "a708285eeec33bf89a0400cb8431cdb7022d1974",
+    "main_path": ".trellis/tasks/11-19-git-ci-validation/research/cross-check/b-checks-example.md",
+    "disposition": "already in main; no merge or extra copy"
+  },
+  {
+    "branch": "xc/pi-c",
+    "blob": "2c4cc4bb26521dd85052dccc5726a1cfb7a17e3f",
+    "main_path": ".trellis/tasks/11-19-git-ci-validation/research/cross-check/c-checks-native.md",
+    "disposition": "already in main; no merge or extra copy"
+  },
+  {
+    "branch": "xc/pi-d",
+    "blob": "b467d3d172602da8ec287de90f652b4e9ae8b969",
+    "main_path": ".trellis/tasks/11-19-git-ci-validation/research/cross-check/d-checks-ci.md",
+    "disposition": "already in main; no merge or extra copy"
+  }
+]

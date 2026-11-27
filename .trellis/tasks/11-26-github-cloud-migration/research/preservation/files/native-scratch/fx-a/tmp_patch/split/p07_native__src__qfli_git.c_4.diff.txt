@@ -1,0 +1,13 @@
+diff --git a/native/src/qfli_git.c b/native/src/qfli_git.c
+index b03c473..3ab7a24 100644
+--- a/native/src/qfli_git.c
++++ b/native/src/qfli_git.c
+@@ -913,8 +922,6 @@ int qg_merge(qg_repo *repo, const char *branch, const char *name, const char *em
+ 			return qg_error_libgit2(err, rc);
+ 		}
+ 
+-		snprintf(message, sizeof(message), "Merge branch '%s'", branch);
+-
+ 		rc = qg_write_commit(repo, message, name != NULL ? name : "qfli_git",
+ 		                     email != NULL ? email : "qfli_git@localhost", commit, &oid, err);
+ 		git_commit_free(commit);

@@ -1,0 +1,15 @@
+# Run with `dart run ffigen --config ffigen.yaml`.
+name: SpikePluginBindings
+description: |
+  Bindings for `src/spike_plugin.h`.
+
+  Regenerate bindings with `dart run ffigen --config ffigen.yaml`.
+output: 'lib/spike_plugin_bindings_generated.dart'
+headers:
+  entry-points:
+    - 'src/spike_plugin.h'
+  include-directives:
+    - 'src/spike_plugin.h'
+comments:
+  style: any
+  length: full

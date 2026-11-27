@@ -1,0 +1,12 @@
+diff --git a/native/test/smoke.c b/native/test/smoke.c
+index e2ed023..b130afc 100644
+--- a/native/test/smoke.c
++++ b/native/test/smoke.c
+@@ -209,6 +210,7 @@ static int test_local(const char *root)
+ 	qg_repo *repo = NULL;
+ 	qg_repo *clone = NULL;
+ 	int result = -1;
++	int status = -1;
+ 
+ 	snprintf(remote, sizeof(remote), "%s/remote.git", root);
+ 	snprintf(work, sizeof(work), "%s/work", root);

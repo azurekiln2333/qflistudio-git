@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Waits until dv/pi-a has a committed DEVICE_REPORT.md. Nudges an idle Pi.
+export MSYS_NO_PATHCONV=1
+MAIN=D:/MyNewProjects/qfli_git
+idle=0; nudges=0
+while true; do
+  if [ -n "$(git -C "$MAIN" log dv/pi-a --format=%h -- DEVICE_REPORT.md 2>/dev/null | head -1)" ]; then
+    echo "DONE $(git -C "$MAIN" log -1 --format='%h %s' dv/pi-a) nudges=$nudges"; exit 0
+  fi
+  st=$(herdr pane list 2>/dev/null | python -c "import json,sys
+for p in json.load(sys.stdin)['result']['panes']:
+    if p['pane_id']=='w6F:p2': print(p.get('agent_status'))" 2>/dev/null)
+  if [ "$st" = "idle" ] || [ "$st" = "done" ]; then idle=$((idle+1)); else idle=0; fi
+  if [ "$idle" -ge 3 ]; then
+    [ "$nudges" -ge 3 ] && { echo "STUCK dv-a after 3 nudges"; exit 3; }
+    herdr agent prompt w6F:p2 "Continue D:/MyNewProjects/_wt/qfli_git/briefs/device-android.md in D:/MyNewProjects/_wt/qfli_git/dv-a. Keep replies short. If blocked, write DEVICE_REPORT.md with the blocker, commit it, and reply BLOCKED dv-a." >/dev/null 2>&1
+    nudges=$((nudges+1)); idle=0
+  fi
+  sleep 60
+done

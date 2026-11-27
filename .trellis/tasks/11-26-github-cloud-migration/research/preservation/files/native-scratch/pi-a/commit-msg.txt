@@ -1,0 +1,13 @@
+feat(native): build libqfli_git on android and ohos
+
+Pin libgit2 1.9.7, Mbed TLS 3.6.8 and the 2026-11-05 Mozilla CA bundle in
+third_party/versions.json, with the SHA-256 that fetch_sources.py enforces.
+
+Add the qg_* C interface from the design, a CMake project that statically
+links libgit2 and mbedTLS into libqfli_git, an exports map that keeps only
+qg_* symbols, and tool/build_native.sh for host, android, ohos and iOS.
+
+Android arm64-v8a, armeabi-v7a and OpenHarmony arm64-v8a, x86_64 builds carry
+16 KB aligned LOAD segments and export 21 qg_* symbols. The smoke test runs
+clone, commit, push, conflicting merge, conflict resolution, merge commit,
+fast-forward and an HTTPS clone against the bundled CA file.
