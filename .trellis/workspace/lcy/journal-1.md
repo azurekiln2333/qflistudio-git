@@ -41,3 +41,38 @@ Preserved bounded historical source and Trellis progress, redacted current devic
 ### Next Steps
 
 - Complete independent immutable candidate scan, gate publication and clean ff-only target sync; native publication remains a planning follow-up.
+
+
+## Session 2: Hosted iOS diagnostic migration publication
+<!-- trellis-session: v=2 fp=2577504bda6a5c8f -->
+
+**Date**: 2026-11-27
+**Task**: Hosted iOS diagnostic migration publication
+**Branch**: `main`
+
+### Summary
+
+Bounded hosted iOS workflow diagnostics and ci-decoupled migration receipts are ready for exact-SHA publication; repeated iOS simulator cancellation remains an infrastructure/workflow follow-up.
+
+### Main Changes
+
+- Added reviewed hosted iOS diagnostic workflow and migration receipts.
+- Preserved native payloads, core pin 476a30acee21dc486ee2849dd8064a7be665e4d5, branch/backups and cloud-only policy.
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `19ebd2d` | ci: bound and expose hosted iOS integration waits |
+
+### Testing
+
+- [OK] git diff --check passed; no local product builds/tests or artifact downloads.
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- Commit reviewed docs, request exact-SHA gate, sync target ff-only, verify parity and obtain final target ACK.
