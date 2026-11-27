@@ -14,3 +14,5 @@
 {"file":".trellis/tasks/11-26-github-cloud-migration/research/hygiene.md","reason":"Historical schema-2/API-3 lock and seven payload compatibility boundary; hydration/removal recommendations are deferred."}
 {"file":".trellis/tasks/11-26-github-cloud-migration/research/coordination.md","reason":"Historical app/core ownership, pinned consumer contract and producer-plus-consumer prerequisite for future promotion."}
 {"file":".trellis/tasks/11-27-native-api3-immutable-hydration/prd.md","reason":"Planning-only downstream follow-up with explicit migration dependency, platform gaps/expiry and no pin promotion before producer AND consumer evidence."}
+{"file": ".trellis/tasks/11-26-github-cloud-migration/research/publication-checkpoint.md", "reason": "Actual published checkpoint, pending CI and subsequent ci-decoupled receipt/handoff protocol."}
+{"file": ".trellis/tasks/11-26-github-cloud-migration/research/ios-cloud-diagnostics.md", "reason": "Bounded hosted-only diagnostic repair; preserve test exit status and do not claim unobserved runtime success."}

@@ -22,6 +22,18 @@ unperformed proposals; those proposals are not instructions to execute today.
 
 ## Receipts and boundaries
 
+`publication-checkpoint.md` records the published migration identity, exact gate,
+clean three-way parity, hosted job/artifact metadata, target checkpoint acceptance,
+the core-last ruling and the final closing protocol. Its explicit observed CI
+state takes precedence over the earlier baseline reports. It is not final
+ownership activation or an immutable native-release contract.
+
+The user-approved `ci-decoupled.md` ruling of 2026-11-27 separates clean
+publication/parity/handoff (`migrated.json`) from final CI evidence (`done.json`).
+Pending CI does not block the former. `ios-cloud-diagnostics.md` records the
+bounded workflow change after the checkpoint's prolonged simulator runs; it
+does not claim a diagnosed product defect or a hosted validation pass.
+
 `preservation-receipt.md` and `preservation/` describe portable historical
 material and private exact-copy backups. `privacy-disposition.md` records
 current-report redaction; old published Git history is not privacy-clean.

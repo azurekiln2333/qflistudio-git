@@ -4,6 +4,17 @@ Status: **in_progress**, directly on **main**; no PR or feature branch. The 2026
 
 ## Ownership and operating limits
 
+**2026-11-27 ci-decoupled update:** do not wait for CI to complete independent
+publication/parity/handoff. Source p2 owns delegated target ff-only sync only
+after the coordinator supplies the exact gate receipt; p3 watches CI; p4 verifies
+branch/backups; p5 verifies cleanup/policy; target p2 coordinates read-only ACK.
+All peer closing reports are external orchestration metadata. Coordinator writes
+`migrated.json` after actual clean parity and ACK, then `done.json` after final-SHA
+CI triage. Earlier coordinator-only language permits this explicit delegation,
+not independent target writes. Infrastructure gets one retry, then workflow
+repair; evidenced pre-migration failures are follow-up; migration regressions
+must be fixed and gate-published. No local product execution is permitted.
+
 - `w5T:p1`: coordinator; all authorized Git mutations, per-requirement commits, push-gate request, progress/status files, final integration and source-controlled destination ff-only sync.
 - `w5T:p3`: this bounded reconciliation; only migration `prd.md`, `design.md`, `implement.md`, `task.json`, `implement.jsonl`, `check.jsonl`, and all files under the native-hydration follow-up. No delegation, Git mutation, CI dispatch, product edit, or completion status.
 - `w5T:p4`: coordinator-authorized sanitization of the four current reports flagged by the full-candidate scan; preserve published history. Coordinator assigns all other peer scopes explicitly; never overlap another agent's files.

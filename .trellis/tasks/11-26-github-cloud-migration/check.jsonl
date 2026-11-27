@@ -13,3 +13,5 @@
 {"file":".trellis/tasks/11-26-github-cloud-migration/research/coordination.md","reason":"Historical app/core ownership and pinned contract; future promotion requires producer AND downstream consumer success."}
 {"file":".trellis/tasks/11-26-github-cloud-migration/research/unified-push-gate.md","reason":"Historical gate audit only; approved immutable-SHA checks/push fix supersedes the symbolic-HEAD race and obsolete planning/prerequisite instructions."}
 {"file":".trellis/tasks/11-27-native-api3-immutable-hydration/prd.md","reason":"Verify planning-only follow-up depends on migration/handoff, preserves exact 2026-12-05 expiry/platform gaps and forbids premature pin promotion or payload removal."}
+{"file": ".trellis/tasks/11-26-github-cloud-migration/research/publication-checkpoint.md", "reason": "Actual published checkpoint, pending CI and subsequent ci-decoupled receipt/handoff protocol."}
+{"file": ".trellis/tasks/11-26-github-cloud-migration/research/ios-cloud-diagnostics.md", "reason": "Bounded hosted-only diagnostic repair; preserve test exit status and do not claim unobserved runtime success."}

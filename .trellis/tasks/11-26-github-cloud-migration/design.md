@@ -2,11 +2,24 @@
 
 ## Authority, status, and boundary
 
+The 2026-11-27 18:50 user ruling `ci-decoupled.md` takes precedence over earlier
+CI-wait language: exact-SHA publication, clean parity and target ACK produce
+`migrated.json` while CI may remain pending; `done.json` adds final-SHA CI evidence
+and failure disposition. The coordinator may delegate the controlled ff-only
+sync to a named source Pi after an exact verified gate receipt. Target ownership
+still requires an explicit full-SHA/tree handoff. The bounded `example-ios`
+workflow diagnostics are migration CI work; native/product/pin boundaries remain.
+
 The approved decision at `D:/MyNewProjects/_orchestra/decisions/qflistudio-git.md` (2026-11-27) controls this task. Status is `in_progress`; work is directly on `main` with `base_branch=main` and no PR. Approval/activation already occurred: do not send the migration back through another planning wait. This document reconciles the execution boundary, not a completion claim.
 
 The behavior gap is portability and preservation: reviewed source/Trellis progress must reach GitHub and the independent E-drive clone without exposing private device history or disturbing the current native contract. Native API 3 immutable publication/hydration, new desktop support, pin changes, payload removal, and mandatory six-platform delivery are excluded and carried by the planning-only follow-up.
 
-Only coordinator `w5T:p1` owns authorized Git mutations, commits, push-gate requests, destination synchronization, progress/status receipts, and final integration. Peers edit only disjoint assigned source/text paths. This document-edit peer must not mutate Git, dispatch CI, delegate, or perform builds/tests/analyzers/installs/downloads/WSL operations.
+Only coordinator `w5T:p1` owns commits, push-gate requests, progress/status receipts
+and final integration. Peers edit only disjoint assigned source/text paths. After
+an exact gate receipt, a named source Pi may perform the coordinator-controlled
+destination `git pull --ff-only` and parity check; target agents remain read-only.
+This document-edit peer must not commit, push, dispatch CI, delegate, or perform
+builds/tests/analyzers/installs/downloads/WSL operations.
 
 ## Evidence precedence
 

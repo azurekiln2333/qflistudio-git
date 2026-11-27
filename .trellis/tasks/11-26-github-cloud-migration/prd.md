@@ -6,6 +6,16 @@ Make GitHub `main` the portable source of truth for qflistudio-git and preserve 
 
 ## Approved scope
 
+**2026-11-27 18:50 update:** the user-approved external `ci-decoupled.md`
+directive separates migration delivery from CI completion. Publish reviewed
+source/progress, verify clean source/target/GitHub parity and obtain the exact-SHA
+target ACK without waiting for CI; record `qflistudio-git.migrated.json` first.
+`done.json` additionally requires CI evidence and the directive's failure triage.
+One Pi watches CI while others finish independent migration work. The bounded
+`example-ios` workflow diagnostic repair is approved migration work; product
+source/native inputs and consumer pins remain unchanged. This task stays
+in progress until final CI disposition and documentation closeout.
+
 The controlling decision is `D:/MyNewProjects/_orchestra/decisions/qflistudio-git.md` (approved 2026-11-27). The migration owns repository/history inventory, safe source and Trellis preservation, cloud-only policy, current CI evidence, GitHub-main synchronization, parity, and handoff.
 
 - Preserve every local branch and registered worktree; delete no refs, worktrees, files, or WSL distributions.

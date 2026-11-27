@@ -49,9 +49,13 @@ a desktop distribution. No environment variable waives the local execution ban.
 
 ### Source publication gate
 
-Only coordinator `w5T:p1` requests publication; peers never mutate Git or dispatch
-CI. External gate: `D:/MyNewProjects/_orchestra/orchestrate.py:gate(path)`. Request
-only after preserving work, committing reviewed files and recording an independent
+Only coordinator `w5T:p1` approves commits, requests publication and records
+progress/status; peers never commit, push, dispatch CI or perform unsupervised
+repository mutations. After the coordinator supplies an exact gate receipt, a
+named source Pi may perform only the coordinator-controlled target
+`git pull --ff-only` and parity check. External gate:
+`D:/MyNewProjects/_orchestra/orchestrate.py:gate(path)`. Request only after
+preserving work, committing reviewed files and recording an independent
 **full candidate-tree** forbidden-file/secret/privacy scan, including unchanged
 paths and extensionless binaries:
 
@@ -168,6 +172,25 @@ analyzer, build or dependency command is permitted.
   both clean statuses, GitHub-only fetch/push URLs and destination acknowledgement.
 
 ## 7. Wrong vs Correct
+
+### Migration receipt and CI disposition
+
+Under the 2026-11-27 `ci-decoupled.md` ruling, publish and verify clean three-way
+parity plus the exact-SHA target ACK without waiting for running CI. Record this
+as `migrated.json`, with actual pending run IDs. `done.json` adds exact-final-SHA
+CI evidence and disposition: retry infrastructure failure once, repair workflow
+configuration after repeat failure, defer a failure evidenced at pre-migration
+main, and fix migration-caused regressions before final completion. A pending,
+skipped or cancelled job is never a success claim. Refresh parity and ACK whenever
+the publication SHA changes. Retain core coordination pin `476a30a` until the
+separately coordinated post-core update; this plugin itself has no core dependency.
+
+For prolonged hosted iOS tests, the integration step logs Xcode and the selected
+runtime, streams verbose Flutter output, and enforces an outer 720-second command
+deadline inside a 15-minute step. Its annotation wrapper preserves nonzero
+status; bounded process-group cleanup does not turn timeout into success. Review
+and run such code only on hosted runners. A completed Xcode build alone does not
+establish simulator installation, launch, attachment or test execution.
 
 **Wrong:** run `python3 tool/ci/check_native_install.py` locally, import
 `native-v0.1.1` to make it pass, then push directly or call a no-op gate PASS CI.
