@@ -48,7 +48,7 @@
 
 ## 验证
 
-本机编 Android arm64-v8a，用 `native/build/run_android_smoke.sh` 在真机 `FA6CP0302212` 上跑冒烟测试。该脚本与 `native/build/` 均在 `.gitignore` 内，不提交。
+本机编 Android arm64-v8a，用 `native/build/run_android_smoke.sh` 在真机 `[REDACTED]` 上跑冒烟测试。该脚本与 `native/build/` 均在 `.gitignore` 内，不提交。
 
 构建（节选）：
 

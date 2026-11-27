@@ -88,7 +88,7 @@ libgit2 配置摘要（每次构建都会打印）：
 
 鸿蒙 `libqfli_git.so` 的动态依赖只有 `libc.so`。`llvm-readelf -rW` 里没有 TLS 重定位，`.tdata`/`.tbss` 不存在，`design.md` 第 9 节的 musl TLS 风险不成立。
 
-主机冒烟测试（`native/build/run_android_smoke.sh`，同一份 `smoke.c` 编成 Android arm64 可执行文件，在设备 `FA6CP0302212` 上跑）：
+主机冒烟测试（`native/build/run_android_smoke.sh`，同一份 `smoke.c` 编成 Android arm64 可执行文件，在设备 `[REDACTED]` 上跑）：
 
 ```
 qfli_git smoke test

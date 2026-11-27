@@ -21,7 +21,7 @@
 | 鸿蒙 clang | SDK `native/llvm/bin/clang.exe`，LLVM 15.0.4 |
 | JDK | `D:\ProgramFiles\Huawei\DevEco Studio\jbr`（OpenJDK 25.0.2） |
 | Android NDK | 28.2.13676358 |
-| Android 真机 | Pixel，`FA6CP0302212`，android-arm64，API 29 |
+| Android 真机 | Pixel，`[REDACTED]`，android-arm64，API 29 |
 | 鸿蒙真机 | 无，`hdc list targets` 为空 |
 
 验证工程放在 `D:\MyNewProjects\_wt\qfli_git\spike\`（不在 git 里）。
@@ -116,7 +116,7 @@ libs/x86_64/libqfli_git.so         3960
 
 结果是 `entry-default-unsigned.hap`，解包校验已经完成，安装运行留到有设备时做。
 
-签名要点：`C:\Users\<user>\.ohos\config\default_ohos_*.p7b` 是调试证书描述文件，绑定 `bundle-name` 和 `device-ids`（UDID 白名单）。换 bundleName 或换设备都会失败。必须连上鸿蒙设备后由 DevEco Studio 重新生成。
+签名要点：`C:\Users\[REDACTED]\.ohos\config\default_ohos_*.p7b` 是调试证书描述文件，绑定 `bundle-name` 和 `device-ids`（UDID 白名单）。换 bundleName 或换设备都会失败。必须连上鸿蒙设备后由 DevEco Studio 重新生成。
 
 ### 9. Android 对照
 
@@ -131,7 +131,7 @@ lib/arm64-v8a/libqfli_git.so    4320
 lib/x86_64/libqfli_git.so       4144
 ```
 
-装到 `FA6CP0302212`：
+装到 `[REDACTED]`：
 
 ```
 adb install -r build/app/outputs/flutter-apk/app-debug.apk   -> Success

@@ -57,7 +57,7 @@ libs/x86_64/libqfli_git.so         3960
 
 得到的 `entry-default-unsigned.hap` 足够做第 7 步的解包校验。装机运行留到接上设备时做。
 
-`C:\Users\<user>\.ohos\config\default_ohos_*.p7b` 绑定 `bundle-name` 和 UDID 白名单，不能跨应用或跨设备复用。必须连上鸿蒙设备后由 DevEco Studio 重新生成。
+`C:\Users\[REDACTED]\.ohos\config\default_ohos_*.p7b` 绑定 `bundle-name` 和 UDID 白名单，不能跨应用或跨设备复用。必须连上鸿蒙设备后由 DevEco Studio 重新生成。
 
 ### Android 对照
 
@@ -72,7 +72,7 @@ lib/arm64-v8a/libqfli_git.so    4320
 lib/x86_64/libqfli_git.so       4144
 ```
 
-装到 `FA6CP0302212`（Pixel，android-arm64，API 29）：
+装到 `[REDACTED]`（Pixel，android-arm64，API 29）：
 
 ```
 adb install -r build/app/outputs/flutter-apk/app-debug.apk
