@@ -404,7 +404,81 @@ jobs:
           echo "SIMULATOR_UDID=$udid" >> "$GITHUB_ENV"
       - name: Run example integration test on the simulator
         working-directory: example
-        run: bash ../tool/ci/run_annotated.sh example-ios-test flutter test integration_test/flow_test.dart -d "$SIMULATOR_UDID"
+        timeout-minutes: 15
+        run: |
+          bash ../tool/ci/run_annotated.sh example-ios-test python3 -u - <<'PY'
+          import json
+          import os
+          import signal
+          import subprocess
+          import tempfile
+
+          def run(command, timeout, *, stdout=None):
+              print(f"Running {' '.join(command)} (timeout {timeout}s)", flush=True)
+              process = subprocess.Popen(command, stdout=stdout, start_new_session=True)
+              status = 1
+              try:
+                  status = process.wait(timeout=timeout)
+              except subprocess.TimeoutExpired:
+                  print(
+                      "::error title=example-ios-test-timeout::"
+                      f"{command[0]} exceeded {timeout}s; terminating its process group.",
+                      flush=True,
+                  )
+                  status = 124
+              finally:
+                  # Clean descendants even if the command exited before its simctl children.
+                  try:
+                      os.killpg(process.pid, signal.SIGTERM)
+                  except ProcessLookupError:
+                      pass
+                  try:
+                      process.wait(timeout=10)
+                  except subprocess.TimeoutExpired:
+                      pass  # Escalate below, without an unbounded wait.
+                  try:
+                      os.killpg(process.pid, signal.SIGKILL)
+                  except ProcessLookupError:
+                      pass
+                  try:
+                      process.wait(timeout=10)
+                  except subprocess.TimeoutExpired:
+                      print(
+                          "::error title=example-ios-test-cleanup::"
+                          "Child was not reaped within 10s after SIGKILL.",
+                          flush=True,
+                      )
+                      status = status or 1
+              if status:
+                  raise SystemExit(status if status > 0 else 128 - status)
+
+          run(['xcodebuild', '-version'], 30)
+          # Capture only the small metadata JSON; test stdout/stderr stream to the wrapper.
+          with tempfile.TemporaryFile(mode='w+t') as listing:
+              run(['xcrun', 'simctl', 'list', '-j'], 30, stdout=listing)
+              listing.seek(0)
+              simulators = json.load(listing)
+          udid = os.environ['SIMULATOR_UDID']
+          for runtime, devices in simulators['devices'].items():
+              selected = next((item for item in devices if item['udid'] == udid), None)
+              if selected is not None:
+                  runtime_info = next(
+                      item for item in simulators['runtimes'] if item['identifier'] == runtime
+                  )
+                  print(
+                      f"Selected simulator: {selected['name']} ({udid}); "
+                      f"runtime={runtime} name={runtime_info['name']} "
+                      f"version={runtime_info['version']} build={runtime_info['buildversion']}",
+                      flush=True,
+                  )
+                  break
+          else:
+              raise SystemExit('Selected SIMULATOR_UDID was not found in simctl metadata')
+          run([
+              'flutter', '--verbose', 'test', 'integration_test/flow_test.dart',
+              '-d', udid, '--reporter', 'expanded',
+          ], 12 * 60)
+          PY
 
   release:
     name: Publish release artifacts
