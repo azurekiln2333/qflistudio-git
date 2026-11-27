@@ -1,0 +1,178 @@
+# Cloud execution and publication
+
+## 1. Scope / Trigger
+
+Applies to migration publication/handoff, `.github/workflows/native.yml` and native
+producer/consumer boundaries. These infrastructure boundaries need concrete
+contracts. The approved 2026-11-27 decision defers native redesign to
+[11-27-native-api3-immutable-hydration](../../tasks/11-27-native-api3-immutable-hydration/prd.md).
+This spec implements no guard, CI change or new hydration CLI.
+
+The verbatim parent policy is outside the managed block in
+[AGENTS.md](../../../AGENTS.md). Local work is source/text edits, Git/API metadata
+and small durable reports only. Builds, tests, benchmarks, analyzers/formatters,
+restores/installs, SDKs, emulators, compilation and artifact hydration/downloads run
+**only on GitHub-hosted runners**, never local/self-hosted machines or WSL. Older
+fixture/local-static-check instructions do not override this ban; keep artifacts,
+releases and caches on GitHub.
+
+## 2. Signatures
+
+Read-only metadata commands (not product validation):
+
+```text
+git --no-optional-locks -C <clone> status --porcelain --untracked-files=all
+git -C <clone> remote -v
+git -C <clone> rev-parse HEAD "HEAD^{tree}"
+git -C <clone> ls-tree -r --name-only <full-sha>
+git -C <source> ls-remote origin refs/heads/main
+gh run view <run-id> --repo azurekiln2333/qflistudio-git --json headSha,conclusion,jobs,url
+gh api repos/azurekiln2333/qflistudio-git/actions/runs/<run-id>/artifacts
+```
+
+Existing native CLI, **cloud only**, as defined in `tool/import_artifacts.py`
+and `tool/ci/check_native_install.py`:
+
+```text
+python3 tool/import_artifacts.py --artifact <dir> [--artifact <dir> ...] --commit <40-hex> --run <https-run-url> [--repo-root <root>] --contract tool/ci/native_contract.json
+python3 tool/import_artifacts.py --release <tag> [--platform <android|ohos|ios> ...] [--repo-root <root>] --contract tool/ci/native_contract.json
+python3 tool/ci/check_native_install.py --repo-root . --contract tool/ci/native_contract.json
+```
+
+The importer installs payloads **and rewrites the lock**; it is not read-only
+hydration. Directory imports require full commit and HTTPS provenance; the release
+path does not enforce `--commit`. Optional auth uses `GITHUB_TOKEN`, then `GH_TOKEN`;
+never persist tokens. `QFLI_GIT_LIBRARY` selects the same-run host test library, not
+a desktop distribution. No environment variable waives the local execution ban.
+
+## 3. Contracts
+
+### Source publication gate
+
+Only coordinator `w5T:p1` requests publication; peers never mutate Git or dispatch
+CI. External gate: `D:/MyNewProjects/_orchestra/orchestrate.py:gate(path)`. Request
+only after preserving work, committing reviewed files and recording an independent
+**full candidate-tree** forbidden-file/secret/privacy scan, including unchanged
+paths and extensionless binaries:
+
+```json
+{"repo":"qflistudio-git","commit":"<full 40-character HEAD SHA>","allow":[{"path":"<exact repository-relative path>","reason":"<reviewed justification>"}]}
+```
+
+Request: `D:/MyNewProjects/_orchestra/push/qflistudio-git.json`; use `allow: []`
+when none is needed. Result: sibling `qflistudio-git.result.json`; normal fields
+are `repo`, `commit`, `remote`, `remote_main_before`, `ok`, `problems`, `warnings`,
+`allowed`, and `push_rc`/`push_output` when attempted; early errors may omit fields.
+The orchestrator adds `checked_at`. Require `ok == true`, exact requested/result
+SHA equality and matching remote main.
+
+The gate checks main/clean status, fast-forward ancestry, new-history attribution,
+changed paths/new blobs and added-line secret patterns. Checks and its internal
+`git push <remote> <sha>:refs/heads/main` use one resolved object. Supply the full
+SHA even though the parser accepts a prefix. It is **only a backstop**, not a
+full-tree privacy audit. Never waive real secrets or hard-forbidden outputs;
+soft path/size exceptions require exact paths/reasons. No-op PASS proves neither
+a new commit nor a CI run. Never bypass the gate with direct push.
+
+### Preservation, privacy and target parity
+
+- Preserve every local branch/worktree; record a disposition per local/remote
+  branch. Never merge `dv/pi-a` or publish sensitive ancestry/device data. Coordinator
+  preserves private history/evidence under
+  `D:/MyNewProjects/_migration-backup/qflistudio-git-20261127/`, verifies preservation
+  and publishes only reviewed sanitized findings on clean main ancestry.
+- Preserve portable tasks/specs/research/journals/workflow/instructions, native
+  source/helpers and durable sibling handoff/briefs/tools/spike source. Ignored
+  scratch can be source. Use migration `research/` inventories; never bulk-stage
+  caches, private documents/screenshots/device logs, credentials or Trellis
+  identity/runtime/session state.
+- Cleanup is **inventory only**: record resolved path, owner, size/provenance and
+  preservation decision; delete nothing. Keep old source, worktrees, sibling stores
+  and all five registered WSL distributions/backing roots intact.
+- Source `D:/MyNewProjects/qfli_git` reaches target
+  `E:/MyNewProjects/QFLIProjects/qflistudio-git` **through GitHub**, not folder copies.
+  Both fetch/push URLs must be solely
+  `https://github.com/azurekiln2333/qflistudio-git.git`. Target peers stay read-only;
+  source-coordinator-controlled `pull --ff-only` requires a clean/nondivergent target.
+- Handoff requires source HEAD = GitHub main = target HEAD, equal tree IDs/tracked
+  inventories, matching durable source/Trellis content and empty porcelain status
+  in both clones. Exclude Git internals, identity/runtime/caches from content parity,
+  not durable progress. `w6N:p1` must acknowledge exact SHA/tree before ownership
+  transfers. Later durable receipts require publication/sync/parity again; never
+  reset/clean the target to manufacture parity.
+
+### Current native baseline versus deferred publication
+
+Keep `native_libs.lock.json` byte-for-byte: `schemaVersion: 2`, `apiVersion: 3`,
+29 `requiredExports`, `source.commit: 194a6c9dd70873a472e441b67875766541572372`,
+`source.run` ending `/44863517943`, `source.release: null`,
+`contractSha256: d12d803c7ec7fc6d6ccb3d3abbb705b9748452da1873de86a699e37459c4486a`.
+Its ten `files` records (`path`, `platform`, `abi`, `bytes`, `sha256`) cover the
+seven baseline payloads explicitly listed in AGENTS.md plus three XCFramework
+plists. Preserve those bytes, the pinned CA and app/core pins; this narrowly scoped
+exception permits no new binary imports or local hydration. Android has three
+ABIs, OHOS two, iOS device/simulator slices; Linux host FFI is not desktop packaging.
+
+Current workflow uploads `qfli-git-{host,android,ohos,ios}-<github.sha>` with 14-day
+retention. Historical API-3 artifacts expire **2026-12-05**; they are not durable
+releases. `native-v0.1.1` predates API 3 and cannot hydrate current bindings. Record
+run ID, exact SHA, per-job conclusion, artifact name/expiry, checksum/provenance and
+signing/runtime limits in Trellis; app installers belong to `w65:p1`.
+
+Immutable API-3 release assets, non-lock-rewriting cloud hydration, desktop
+adapters, payload removal, pin promotion and six-platform completion are deferred.
+Future promotion needs successful exact-candidate producer **and consumer** checks,
+all required platforms/ABIs, contract/export/hash/license verification and immutable
+assets before changing pins/removing payloads. Current `release` uses `!cancelled()`,
+only mobile `needs`, download-all and `--clobber`; it does **not** enforce that future
+contract. Do not claim this spec fixes it or that skipped/unsigned/simulator-only
+jobs establish signed installable applications or installed-device runtime.
+
+## 4. Validation & Error Matrix
+
+| Condition | Boundary behavior / required action |
+|---|---|
+| Local build/test/analyze/install/download/WSL proposed | Refuse; route validation to hosted Actions, not a local smoke check. |
+| Gate unreadable/unknown repo, dirty/non-main/divergent source, forbidden path/secret or unapproved soft exception | Gate `ok: false` with `problems`; stop publication, preserve work, coordinator reviews a new candidate/request. |
+| Full-tree privacy finding, even if unchanged or gate says PASS | Block publication; preserve privately/sanitize without merging sensitive ancestry. |
+| Import missing/malformed commit/run, bad contract/archive/hash or unavailable artifact | Existing importer prints `import_artifacts: <error>` and returns 1; never use it as a migration workaround. CLI usage errors return 2. |
+| Locked file/API/export/CA mismatch | Install checker prints `check_native_install: <error>`, returns 1; success is `PASS qfli_git native API ...`. Do not weaken hashes or skip the gate. |
+| Failed/skipped job, expired artifact or missing signing | Record the actual limitation; no six-platform/native-publication acceptance claim. |
+| Dirty/divergent target or SHA/tree/content mismatch | Stop sync/handoff; no reset, deletion, ownership transfer or false clean report. |
+
+## 5. Good / Base / Bad Cases
+
+- **Good:** full-tree-reviewed source-only changes, unchanged baseline payloads,
+  exact-SHA gate receipt, honest cloud evidence and verified three-way parity/ack.
+- **Base:** candidate already equals remote main; no-op gate PASS is recorded as
+  such, existing CI retains its original SHA/date and deferred work remains open.
+- **Bad:** merge private device history, add binaries via `allow`, substitute the
+  old release, run local checks, or equate a simulator/native success with six
+  signed installers. These remain blocked regardless of a superficial green gate.
+
+## 6. Verification / Tests Required
+
+These are assertion points, **not claims of tests run**. No local product test,
+analyzer, build or dependency command is permitted.
+
+- Source/text review: exact ordinal string comparison of the full parent policy
+  inside AGENTS.md and unchanged managed block; backend index link resolves.
+- Pre-publication metadata review: independent entire-tree privacy/output scan,
+  seven payload/lock/plist/CA baseline blob equality, every ref's disposition,
+  private backup preservation receipt and no unintended new files.
+- Hosted Actions only: inspect `headSha` and every required job result; retain run,
+  artifact/expiry, checksum and signing limits. Future producer/consumer regression
+  cases must reject wrong SHA/API/ABI/hash, missing platform and partial hydration;
+  assert consumer hydration never changes the lock and failed checks cannot publish.
+- Handoff metadata review: exact source/remote/target SHA/tree, durable inventories,
+  both clean statuses, GitHub-only fetch/push URLs and destination acknowledgement.
+
+## 7. Wrong vs Correct
+
+**Wrong:** run `python3 tool/ci/check_native_install.py` locally, import
+`native-v0.1.1` to make it pass, then push directly or call a no-op gate PASS CI.
+
+**Correct:** leave baseline bytes/pins intact; review source and Git metadata
+locally, use hosted Actions for executable checks, record actual exact-SHA results,
+and let the coordinator request the SHA-pinned publication gate after the independent
+full-tree scan. Keep unresolved native/signing work explicitly deferred.

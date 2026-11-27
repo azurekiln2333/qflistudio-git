@@ -14,6 +14,7 @@ This directory contains guidelines for backend development. Fill in each file wi
 
 | Guide | Description | Status |
 |-------|-------------|--------|
+| [Cloud Execution and Publication](./cloud-execution.md) | Hosted-only validation, SHA-pinned publication gate, preservation/parity and deferred API 3 contract | Active |
 | [Integration Fixtures](./integration-fixtures.md) | Local file URLs, phase markers and mobile runtime evidence | Active |
 | [Directory Structure](./directory-structure.md) | Module organization and file layout | To fill |
 | [Database Guidelines](./database-guidelines.md) | ORM patterns, queries, migrations | To fill |
