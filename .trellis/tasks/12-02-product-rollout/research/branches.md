@@ -54,3 +54,18 @@ The approved rollout requires a remote `archive/<branch>` tag **only for an obso
 Privacy caveat from the earlier migration audit: `.trellis/tasks/11-26-github-cloud-migration/research/unified-branches.md:53,60-61` identifies old `dv/pi-a` history as containing a sensitive device report and expressly rejects merging that ancestry into public main; the same report says the `xc/*` history lacked a fresh full-history privacy certification. The cloud-execution spec makes the boundary explicit: never merge `dv/pi-a` or publish sensitive ancestry/device data, and publish only reviewed sanitized findings on clean main ancestry (`.trellis/spec/backend/cloud-execution.md:83-87`). These are historical refs in the preserved prior migration audit, not refs found in this repository's current local/live branch inventories. **Do not recommend or create a public archive tag for those old tips or any nonpublic ancestry without a separate full-history privacy review.**
 
 Coordinator-only next disposition: once the rollout owner is ready to mutate refs, recheck live heads and PRs immediately before deleting the three merged remote branches above. No local non-main branch deletion, archive tag creation, PR closure, or worktree move is indicated by this snapshot. Re-run the audit after any source changes; refs and PR state are time-sensitive. No run/CI conclusion is claimed here.
+
+## Coordinator disposition, 2026-12-02
+
+After a fresh ancestry check and empty open-PR snapshot, the coordinator deleted
+all three merged remote refs listed above. No archive tags were needed. Their
+commits remain reachable from main. The preserved old source clone was untouched.
+
+The rollout then created PR #1 from `ci/product-rollout-pr-validation`, commit
+`d730a544cd63d9ce26bed820620a8cfe4755c748`, for the native pull_request trigger.
+Its linked worktree is `E:/MyNewProjects/Temp/qflistudio-git-pr-validation-20261202`.
+README drafts use a detached worktree at
+`E:/MyNewProjects/Temp/qflistudio-git-readme-20261202`. Both will move into
+`E:/MyNewProjects/Temp/ARecyclerBin/` after validation and integration into main.
+The CI audit's text-only temporary directory will move there too. No files are
+deleted; final closure is recorded in the completion receipt.
