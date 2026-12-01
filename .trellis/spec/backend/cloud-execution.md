@@ -239,7 +239,7 @@ git worktree move <temp-worktree> <ARecyclerBin-destination>
   remote `archive/<branch>` tags before removing their branch refs. Never publish
   private historical ancestry. Already-merged refs need no archive tag.
 - Temporary files/copies/worktrees belong under the approved Temp directory.
-  After validation, detach and move linked worktrees to ARecyclerBin before
+  After validation and integration into main, detach and move linked worktrees to ARecyclerBin before
   deleting their branch refs. Do not delete files or move outside-Temp worktrees.
 
 ### Validation and error matrix
