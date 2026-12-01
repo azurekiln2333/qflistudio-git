@@ -45,3 +45,21 @@ Initial coordinated writer: SQL coordinator, Herdr w62:p1, 2026-11-26.
 ## Migration-only native baseline exception
 
 For the approved Git migration only, retain these seven already-tracked API 3 payloads byte-for-byte from baseline `697291a27818612ae9dc53d83d4f99fa5887908e`: `android/src/main/jniLibs/arm64-v8a/libqfli_git.so`, `android/src/main/jniLibs/armeabi-v7a/libqfli_git.so`, `android/src/main/jniLibs/x86_64/libqfli_git.so`, `ohos/libs/arm64-v8a/libqfli_git.so`, `ohos/libs/x86_64/libqfli_git.so`, `ios/Frameworks/qfli_git.xcframework/ios-arm64/qfli_git.framework/qfli_git`, and `ios/Frameworks/qfli_git.xcframework/ios-arm64_x86_64-simulator/qfli_git.framework/qfli_git`. This is not permission to add, rebuild, download, replace or re-import native binaries. Keep the schema-2/API-3 `native_libs.lock.json`, its three locked XCFramework plists, the pinned CA and current app/core pins unchanged. Immutable native publication, cloud hydration, pin promotion and tracked-payload removal are deferred to the planning-only `.trellis/tasks/11-27-native-api3-immutable-hydration/` task; all other generated output remains excluded. See [.trellis/spec/backend/cloud-execution.md](.trellis/spec/backend/cloud-execution.md) for execution and publication boundaries.
+
+## 协作规则（用户 2026-12-02 批准）
+
+- 回答先给结论，再给证据（file:line、命令输出、SHA、run ID）。不写防御性、含糊的话。真不知道的事只说一句，并写明用什么检查解决。
+- 界面文案直接陈述事实和数据范围，例如"统计从 {date} 开始"。不写"可能未包含……"这类提醒。
+- 每完成一处改动就提交。提交信息用 Conventional Commits，英文祈使句。不加 AI 署名。
+- 临时 worktree、仓库副本和临时文件只建在 `E:\MyNewProjects\Temp\<仓库>-<用途>-<YYYYMMDD>`。
+- 校验通过并合入 main 后，把它们移到 `E:\MyNewProjects\Temp\ARecyclerBin\`。worktree 用 `git worktree move` 移动。不要自行删除任何文件，回收目录由用户清空。
+- 不在仓库和工作区目录放临时文件。不提交缓存、日志、下载产物和密钥。
+- 本机不跑构建、测试、分析和依赖安装。全部在 GitHub Actions 跑。gh 已登录，直接读 run 状态和日志。
+- 每次推送后修到 CI 全绿再汇报。
+- 仓库不放签名密钥。正式签名由私有仓 `qflistudio-release` 统一完成。仓库 CI 只产出未签名或 debug 签名的包。
+- 改代码或工作流：先推到分支并开 PR。PR 上的 CI 全部 success 后才能合入 main。只改文档和 Trellis 记录可以直接推 main。
+- 构建和测试工作流必须有 `pull_request` 触发，保证 PR 上能跑 CI。
+- 只保留 `main` 一个分支。分支合入 main 后，删除本地分支和远端分支，把对应的 worktree 移到 `E:\MyNewProjects\Temp\ARecyclerBin\`。
+- CI 状态用 gh 读：`gh run list --branch main`。main 最新提交的全部工作流都要是 success。
+- 在 Git Bash 里用 herdr 发 `/new`、`/model`、`/thinking` 这类斜杠命令时，先设 `MSYS_NO_PATHCONV=1`，或改用 PowerShell。否则 Git Bash 会把 `/new` 改写成 `D:/ProgramFiles/Git/new`。
+- README 只写给用户：英文 README.md，简繁中文放 docs/。构建、测试、CI、签名和验收记录写进 docs/development.md。
