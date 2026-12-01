@@ -1,0 +1,2 @@
+{"file":".trellis/spec/backend/cloud-execution.md","reason":"Hosted-only validation and native baseline; newer explicit user ownership and PR policy apply."}
+{"file":".trellis/spec/backend/integration-fixtures.md","reason":"Preserve integration coverage and fixture contracts during CI repairs."}
