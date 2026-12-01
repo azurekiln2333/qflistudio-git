@@ -50,4 +50,18 @@ Section 2 explicitly excludes this plugin/example repository.
 
 ## Open decisions
 
-No unresolved product decisions. The local execution plan is ready for review.
+No unresolved product decisions. The user approved the final execution plan in
+this session before task activation.
+
+## Approved addition: user README set
+
+The user subsequently approved sibling rollout section 5. Produce README.md in
+English, docs/README.zh-CN.md in Simplified Chinese, and docs/README.zh-TW.md in
+Taiwanese Traditional Chinese, titled QFLIStudio Git. Keep their facts/sections
+aligned, use the required language links, and keep each file 40-100 lines.
+Apply the ste-zh skill and writing-rules reference with 中文-顺 mode. Describe
+existing capabilities, consumers and one dependency snippet for this plugin.
+Move developer/build/test/CI/signing/evidence content into docs/development.md
+without losing information; correct stale claims against source. Each file gets
+its own commit and push. Add the section-5 README boundary to AGENTS.md. Perform
+this in the detached Temp README worktree in parallel with existing CI work.

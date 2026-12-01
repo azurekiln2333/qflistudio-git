@@ -14,6 +14,17 @@
 9. Record evidence/spec updates, archive task and journal session.
 10. Follow final main SHA workflows to success; verify refs/PR/worktree state.
 
+## Approved parallel README stream
+
+Pi owns the four requested document drafts in the detached
+E:/MyNewProjects/Temp/qflistudio-git-readme-20261202 worktree. Read the external
+ste-zh skill and reference, inspect actual capabilities/consumers, then write
+English, Simplified Chinese and Traditional Chinese in that order. Preserve
+developer information in docs/development.md. Coordinator reviews facts/links and
+copies each finished file to main for a separate commit/push. After validation,
+move the detached worktree into ARecyclerBin. Final evidence includes all three
+README paths and their independent commit SHAs.
+
 ## Local metadata commands
 
 - git status --short --branch; git remote -v
