@@ -8,6 +8,9 @@ name: Native libraries
       - 'release/**'
     tags:
       - 'native-v*'
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
