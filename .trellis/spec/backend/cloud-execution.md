@@ -1,5 +1,13 @@
 # Cloud execution and publication
 
+**Current ownership:** the 2026-11-27 final handoff transferred the target clone
+to `w6N:p1` at commit `93ec9e5be0b65be25b9f54bc3c713a6b614275c6`, tree
+`5b8e946904052c69c230c0ba98b5aa8ee0181efd`. The migration gate/source-coordinator
+rules below describe that historical operation. For subsequent development,
+the user-approved 2026-12-02 policy in AGENTS.md and section 8 below governs
+target commits, PRs, pushes and branch closure. Hosted-only execution and the
+native baseline protections continue to apply.
+
 ## 1. Scope / Trigger
 
 Applies to migration publication/handoff, `.github/workflows/native.yml` and native
@@ -47,7 +55,7 @@ a desktop distribution. No environment variable waives the local execution ban.
 
 ## 3. Contracts
 
-### Source publication gate
+### Historical migration source publication gate
 
 Only coordinator `w5T:p1` approves commits, requests publication and records
 progress/status; peers never commit, push, dispatch CI or perform unsupervised
@@ -199,3 +207,67 @@ establish simulator installation, launch, attachment or test execution.
 locally, use hosted Actions for executable checks, record actual exact-SHA results,
 and let the coordinator request the SHA-pinned publication gate after the independent
 full-tree scan. Keep unresolved native/signing work explicitly deferred.
+
+## 8. Post-migration development and PR validation
+
+### Scope / Trigger
+
+Applies to development after the acknowledged target handoff. The December 2
+rollout adds PR validation to the existing native workflow without changing its
+builds, assertions, artifact identities or native baseline.
+
+### Signatures
+
+```text
+gh pr checks <number>
+gh run list --branch main --commit <full-sha>
+gh run view <run-id> --json headSha,status,conclusion,jobs,url
+gh run view <run-id> --log-failed
+git -C <temp-worktree> switch --detach
+git worktree move <temp-worktree> <ARecyclerBin-destination>
+```
+
+### Contracts
+
+- Code/workflow changes are committed on a branch, pushed and opened as a PR.
+  Merge only after all applicable PR workflows succeed. Documentation/Trellis-only
+  changes may push directly to main. Inspect status and stage only owned files.
+- Native CI includes `pull_request.branches: [main]`. Producer/consumer artifacts
+  use the same run's `github.sha`, including the PR merge SHA. Keep `contents: read`
+  and the release job's `refs/tags/native-v` guard; PRs do not publish releases.
+- Keep only main after integration. Archive obsolete divergent tips with verified
+  remote `archive/<branch>` tags before removing their branch refs. Never publish
+  private historical ancestry. Already-merged refs need no archive tag.
+- Temporary files/copies/worktrees belong under the approved Temp directory.
+  After validation, detach and move linked worktrees to ARecyclerBin before
+  deleting their branch refs. Do not delete files or move outside-Temp worktrees.
+
+### Validation and error matrix
+
+| Observation | Action |
+|---|---|
+| PR run fails | Inspect failed logs, repair on the branch, obtain successful PR CI. |
+| Main run is queued/running | Keep tracking its exact SHA; completion is pending. |
+| Tag publisher skipped on main/PR | Record the expected release guard, not a release success. |
+| Old ref is divergent | Preserve reviewed public history with a verified archive tag or complete via PR. |
+| Temp worktree has uncommitted work | Preserve it; review and integrate before recycling. |
+
+### Good / Base / Bad cases
+
+- Good: a minimal trigger PR passes eight existing validation jobs before merge.
+- Base: a docs-only main push passes the same native workflow without a release.
+- Bad: merge pending PR CI, disable an assertion, or delete a worktree's files.
+
+### Required verification
+
+Review exact diff and protected native blob equality as Git metadata. Hosted
+Actions executes the existing checks. Verify PR workflow event, same-run artifact
+consumption, all applicable job conclusions, final main SHA and empty open PR list.
+The final pane receipt records the final record-commit run without recursively
+creating another commit just to name its own CI run.
+
+### Wrong vs correct
+
+Wrong: use local linters or the completed migration's source ownership as the
+current development process. Correct: edit source locally, push each reviewed
+logical commit, validate on hosted Actions and merge code/workflow PRs only green.

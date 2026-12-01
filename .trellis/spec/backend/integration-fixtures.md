@@ -21,6 +21,6 @@ phase markers around initialization, repository seeding and the flow. Markers
 contain no credentials or user repository paths. A successful simulator build
 does not prove that initialization or any assertion executed.
 
-When local execution is forbidden, use format/static checks locally and execute
-the unchanged assertions in cloud CI. Record the exact plugin commit, native
-source commit and Flutter SDK. Preserve failed candidate tags.
+Review source text and Git metadata locally. Run formatting, static analysis and
+the unchanged assertions only on GitHub-hosted CI. Record the exact plugin commit,
+native source commit and Flutter SDK. Preserve failed candidate tags.
