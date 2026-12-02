@@ -50,3 +50,42 @@ Adopt repository collaboration rules, enable PR validation, repair hosted iOS me
 ### Next Steps
 
 - Read the exact final journal commit workflow through gh and report its SHA, run ID and success in the pane.
+
+
+## Session 2: Restore hosted iOS VM Service discovery
+<!-- trellis-session: v=2 fp=1307aef7e5b897db -->
+
+**Date**: 2026-12-03
+**Task**: Restore hosted iOS VM Service discovery
+**Branch**: `main`
+
+### Summary
+
+Backport the exact Flutter 3.41.9 simulator log readiness barrier, pass two PR iOS executions and merged main CI, and preserve the native baseline.
+
+### Main Changes
+
+- Complete three README reviews with zero document changes and confirm Git stays outside the toolchain APK scope.
+- Merge PR #2, remove feature refs and recycle the detached implementation worktree.
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `8fe855a` | fix(ci): await iOS simulator logs before launching Flutter |
+| `53a32c5` | fix(ci): await iOS simulator logs before launching Flutter |
+| `7648d9d` | docs(ci): record green PR and merged main validation |
+
+### Testing
+
+- [OK] PR run 46912411763: eight validation jobs success; iOS attempts 1 and 2 both complete the full flow after stdout readiness.
+- [OK] Merged main 53a32c5: run 46923913552 success, eight validation jobs success, tag-only publisher skipped.
+- [OK] All builds and tests ran on GitHub-hosted runners; protected native and flow-test blobs are unchanged.
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- Verify this final journal SHA workflow through gh; report exact SHA, run ID and conclusion in the pane without another receipt commit.

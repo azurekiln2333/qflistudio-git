@@ -8,8 +8,8 @@
 
 <!-- @@@auto:current-status -->
 - **Active File**: `journal-1.md`
-- **Total Sessions**: 1
-- **Last Active**: 2026-12-02
+- **Total Sessions**: 2
+- **Last Active**: 2026-12-03
 <!-- @@@/auto:current-status -->
 
 ---
@@ -19,7 +19,7 @@
 <!-- @@@auto:active-documents -->
 | File | Lines | Status |
 |------|-------|--------|
-| `journal-1.md` | ~52 | Active |
+| `journal-1.md` | ~91 | Active |
 <!-- @@@/auto:active-documents -->
 
 ---
@@ -29,6 +29,7 @@
 <!-- @@@auto:session-history -->
 | # | Date | Title | Commits | Branch |
 |---|------|-------|---------|--------|
+| 2 | 2026-12-03 | Restore hosted iOS VM Service discovery | `8fe855a`, `53a32c5`, `7648d9d` | `main` |
 | 1 | 2026-12-02 | Complete product rollout and multilingual README delivery | `ae597ad`, `ec8b7be`, `7b7f2a4`, `22eab1e`, `22b0284`, `8c86df1`, `183cbcb`, `e698761` | `main` |
 <!-- @@@/auto:session-history -->
 
