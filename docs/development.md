@@ -46,7 +46,7 @@ OpenHarmony 的 `path_provider_ohos` 依赖已在插件中声明。
 
 ## 云端产物与导入
 
-原生工作流在推送 `main` 和手动触发时构建平台库。
+原生工作流在推送 `main`、`integration/**` 或 `release/**` 分支、推送 `native-v*` 标签、向 `main` 发起 pull request，或手动触发 `workflow_dispatch` 时运行。
 完整触发条件以 [`native.yml`](../.github/workflows/native.yml) 为准。
 每个平台产物包含 `manifest.json`，记录上游版本、文件 SHA-256、大小和源提交 SHA。
 发布 job 由 `native-v*` 标签触发。
