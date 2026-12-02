@@ -15,12 +15,12 @@
   "branch": "fix/ios-simulator-vm-service",
   "base_branch": "main",
   "worktree_path": null,
-  "commit": null,
-  "pr_url": null,
+  "commit": "53a32c58a53b0aa52ffae272b40143a98a252922",
+  "pr_url": "https://github.com/azurekiln2333/qflistudio-git/pull/2",
   "subtasks": [],
   "children": [],
   "parent": null,
   "relatedFiles": [],
-  "notes": "",
+  "notes": "PR run 46912411763 passed all eight gates and two iOS executions; merged main run 46923913552 passed all eight gates. Final archive/journal SHA CI is reported in the pane.",
   "meta": {}
 }

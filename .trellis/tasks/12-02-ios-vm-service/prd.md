@@ -46,18 +46,23 @@ record the Git plugin's cross-app toolchain scope while the CI investigation run
 
 ## Acceptance criteria
 
-- [ ] A report cites exact failing/successful run and job IDs, launch stages,
+- [x] A report cites exact failing/successful run and job IDs, launch stages,
       environment differences and the selected repair with its evidence limits.
-- [ ] All eight validation jobs pass for the exact PR head before merge.
-- [ ] Final main SHA has completed/success workflows and eight successful
+- [x] All eight validation jobs pass for the exact PR head before merge.
+- [x] Main merge SHA has completed/success workflows and eight successful
       validation jobs; the native-tag-only publisher is recorded as skipped.
-- [ ] iOS logs show the selected environment, execution of every flow stage
+- [x] iOS logs show the selected environment, execution of every flow stage
       through remote verified, and All tests passed.
-- [ ] Three README review reports identify verified compliance or reviewed fixes.
-- [ ] Toolchain research identifies Git plugin applicability with source anchors.
-- [ ] Protected Git blobs are unchanged; local/remote main match; working tree
+- [x] Three README review reports identify verified compliance or reviewed fixes.
+- [x] Toolchain research identifies Git plugin applicability with source anchors.
+- [x] Protected Git blobs are unchanged; local/remote main match; working tree
       is clean; no open PR or feature branch remains; temporary work is preserved.
 - [ ] The pane report gives final commit SHA, PR/run IDs and actual CI conclusions.
+
+Implementation and merge acceptance are recorded in `research/completion.md`.
+The archive/journal commit must receive its own successful exact-SHA hosted run
+before the final pane report. That final read-only receipt does not create another
+commit merely to record its own run ID.
 
 ## Out of scope
 
