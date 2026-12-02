@@ -19,3 +19,16 @@ historical receipts and the native baseline contract.
 
 Rollback is a reviewed revert through the PR route for code/workflows. No history
 rewrite, reset/clean, native payload replacement or file deletion.
+
+## Hosted iOS metadata timeout repair
+
+The first PR candidate exposed repeated hosted metadata startup timeouts before
+any test assertion: simctl in PR attempt 2, then xcodebuild in PR attempt 3 and
+the latest main run. Extend both metadata deadlines from 30 to 60 seconds and
+the enclosing integration step from 15 to 16 minutes. Keep Flutter's 720-second
+deadline, required metadata parsing and selected-UDID match, process-group
+termination, bounded cleanup, error propagation and all test assertions intact.
+The conservative budget is 2 * (60 + 20) + (720 + 20) = 900 seconds, leaving
+60 seconds within the 960-second step for startup and annotations. The overall
+example job remains limited to 60 minutes. Validate this repair on the same PR
+before merge; the increased metadata budget is not itself a successful test.

@@ -194,8 +194,10 @@ the publication SHA changes. Retain core coordination pin `476a30a` until the
 separately coordinated post-core update; this plugin itself has no core dependency.
 
 For prolonged hosted iOS tests, the integration step logs Xcode and the selected
-runtime, streams verbose Flutter output, and enforces an outer 720-second command
-deadline inside a 15-minute step. Its annotation wrapper preserves nonzero
+runtime with two required 60-second metadata probes, streams verbose Flutter
+output, and enforces a 720-second Flutter command deadline inside a 16-minute
+step. With at most 20 seconds of cleanup per command, the conservative budget is
+900 seconds, leaving 60 seconds for startup and annotations. The annotation wrapper preserves nonzero
 status; bounded process-group cleanup does not turn timeout into success. Review
 and run such code only on hosted runners. A completed Xcode build alone does not
 establish simulator installation, launch, attachment or test execution.
