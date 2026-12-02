@@ -407,7 +407,7 @@ jobs:
           echo "SIMULATOR_UDID=$udid" >> "$GITHUB_ENV"
       - name: Run example integration test on the simulator
         working-directory: example
-        timeout-minutes: 15
+        timeout-minutes: 16
         run: |
           bash ../tool/ci/run_annotated.sh example-ios-test python3 -u - <<'PY'
           import json
@@ -455,10 +455,13 @@ jobs:
               if status:
                   raise SystemExit(status if status > 0 else 128 - status)
 
-          run(['xcodebuild', '-version'], 30)
+          # Metadata probes get 60s each. With at most 20s cleanup per command,
+          # the two probes plus Flutter's 720s deadline and cleanup total 900s;
+          # the 16-minute step leaves 60s for startup and annotation overhead.
+          run(['xcodebuild', '-version'], 60)
           # Capture only the small metadata JSON; test stdout/stderr stream to the wrapper.
           with tempfile.TemporaryFile(mode='w+t') as listing:
-              run(['xcrun', 'simctl', 'list', '-j'], 30, stdout=listing)
+              run(['xcrun', 'simctl', 'list', '-j'], 60, stdout=listing)
               listing.seek(0)
               simulators = json.load(listing)
           udid = os.environ['SIMULATOR_UDID']
