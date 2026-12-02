@@ -1,3 +1,5 @@
 {"file":".trellis/spec/backend/index.md","reason":"Relevant execution boundary and fixture guides"}
 {"file":".trellis/spec/backend/cloud-execution.md","reason":"Hosted-only validation, protected baseline, PR and final main gates"}
 {"file":".trellis/spec/backend/integration-fixtures.md","reason":"Preserve the complete runtime flow and local URL fixtures"}
+{"file":".trellis/tasks/12-02-ios-vm-service/research/ios-failure-analysis.md","reason":"Exact launch ordering and known/unknown cause evidence"}
+{"file":".trellis/tasks/12-02-ios-vm-service/research/ios-environment-options.md","reason":"Upstream fix scope and unsupported stable-upgrade assumption"}
