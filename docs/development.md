@@ -11,6 +11,31 @@
 集成测试的仓库 URL、断言和运行标记见[测试夹具规范](../.trellis/spec/backend/integration-fixtures.md)。
 本页中的命令和环境变量说明面向云端工作流维护者。
 
+### iOS 模拟器的 Flutter 日志就绪修复
+
+`example-ios` 固定使用 Flutter 3.41.9，并在首次构建前运行
+[`patch_flutter_ios_log_reader.py`](../tool/ci/patch_flutter_ios_log_reader.py)。
+补丁回移 Flutter 上游 PR #193142
+（提交 `c3ed85ef987759ee54a6bce275490cde2a238dc1`）的日志就绪屏障。
+它先等待模拟器日志流输出，再启动应用，防止 VM Service 地址在监听开始前丢失。
+其他 job 继续使用原有的 Flutter `3.41.x` 设置。
+
+脚本只接受 GitHub 托管的 macOS runner。
+它在修改前检查 SDK 路径、精确 framework revision、源码 SHA-256 和全部替换位置。
+初次应用时，脚本把旧工具 snapshot 和 stamp 移入 `RUNNER_TEMP` 的独立目录保留，
+让下一次 Flutter 调用重新生成工具缓存。
+再次执行时，只有完全匹配的补丁后源码才会被识别为已应用。
+
+维护者通过 Actions 日志检查 `stream ready: first stdout line` 出现在应用启动之前，
+随后确认 VM Service 地址、`remote verified` 和 `All tests passed`。
+`log process exited before readiness` 表示日志进程提前退出，不是成功就绪。
+测试仍受 720 秒期限限制，产品断言和原生库基线保持原样。
+补丁脚本的回归测试由 hosted host-smoke job 执行。
+完整输入、失败行为及验收要求见[云端执行规范第 9 节](../.trellis/spec/backend/cloud-execution.md#9-hosted-flutter-simulator-log-readiness)。
+
+选定的受支持 SDK 包含上游修复，并通过同样的 PR 和 main 验证后，
+移除此临时补丁及其工作流调用。不能仅凭版本号更新就认定修复已包含。
+
 ## 结构与平台
 
 Dart 通过 `dart:ffi` 调用 C 接口。

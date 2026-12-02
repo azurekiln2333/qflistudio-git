@@ -6,8 +6,8 @@
 - [x] Compare failed and successful exact-SHA logs and official Flutter source.
 - [x] Record evidence, scope and acceptance requirements.
 - [x] Prepare design and curated implement/check context.
-- [ ] Present this plan for implementation review and receive approval.
-- [ ] Start the task with the session context and set status in_progress.
+- [x] Present this plan for implementation review and receive approval.
+- [x] Start the task with the session context and set status in_progress.
 
 ## Implementation
 
