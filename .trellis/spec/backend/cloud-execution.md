@@ -273,3 +273,98 @@ creating another commit just to name its own CI run.
 Wrong: use local linters or the completed migration's source ownership as the
 current development process. Correct: edit source locally, push each reviewed
 logical commit, validate on hosted Actions and merge code/workflow PRs only green.
+
+## 9. Hosted Flutter simulator log readiness
+
+### Scope / Trigger
+
+Use this temporary backport only in `example-ios` with Flutter 3.41.9. Repeated
+VM Service discovery failures launched the app before the unified-log reader was
+ready. Flutter PR 193142, commit `c3ed85ef987759ee54a6bce275490cde2a238dc1`,
+adds a readiness barrier. The helper adapts those edits to this SDK's older
+`DeviceLogReader`; it does not change the engine, application or native payloads.
+Remove the helper and its workflow integration when a selected supported SDK
+contains the fix and passes the same full hosted validation.
+
+### Signatures
+
+```sh
+# GitHub-hosted example-ios only, before the first Flutter build:
+python3 tool/ci/patch_flutter_ios_log_reader.py --flutter-root "$FLUTTER_ROOT"
+```
+
+The host-smoke job runs `tool/ci/test_patch_flutter_ios_log_reader.py` through
+its existing Python unittest discovery. Neither command runs on a local machine.
+
+### Contracts
+
+- Mutation requires macOS, `GITHUB_ACTIONS=true`,
+  `RUNNER_ENVIRONMENT=github-hosted` and `RUNNER_OS=macOS`. The explicit SDK path
+  must match `FLUTTER_ROOT` and resolve inside `RUNNER_TOOL_CACHE`.
+  `RUNNER_TEMP` must be an existing writable directory outside the SDK.
+- Require framework revision `00b0c91f06209d9e4a41f71b7a512d6eb3b9c694` and
+  SHA-256 `0ee46405f3d6e1533192e0df28b5da222648ed66272b554e98d7cebb1db539e8`
+  for `packages/flutter_tools/lib/src/ios/simulators.dart`. Validate all six
+  unique source anchors and cache paths before mutation; no fuzzy patching.
+- Accept a repeated application only when reversing the complete patch recovers
+  the exact original bytes. Preserve a cache rebuilt after that initial patch.
+- Keep the example-ios SDK setup's `cache: false`. A fresh hosted job starts with
+  the original SDK; helper ordering then guarantees postimages follow cache
+  invalidation. Enabling cross-job SDK caching requires a new provenance review.
+- On first application, move `flutter_tools.snapshot` and `flutter_tools.stamp`
+  into a unique directory under `RUNNER_TEMP` before writing the patched source.
+  Flutter then rebuilds its tool snapshot. Source modification alone is not
+  enough: Flutter's tool cache uses a revision-based key.
+- Subscribe to protocol discovery, await this listener's readiness, then launch
+  the app. The first stdout line completes readiness. Process exit also completes
+  the wait so existing failure handling can run. Capture the listener's completer
+  so an older process cannot satisfy a newer listener's wait.
+- Keep the upstream 30-second warning, the outer 720-second command deadline,
+  two 60-second metadata probes, bounded process cleanup and 16-minute step.
+  A log-stream exit trace is distinct from a successful readiness trace.
+- Keep global Flutter `3.41.x` for other jobs. All eight validation jobs and every
+  existing integration assertion remain required; publishing stays tag-only.
+
+### Validation & Error Matrix
+
+| Observation | Required behavior |
+|---|---|
+| Wrong environment, SDK revision, source bytes or anchor count | Return nonzero before source/cache mutation. |
+| Invalid SDK/cache path or unusable preservation directory | Fail preflight; do not apply a partial source transform. |
+| Exact original source | Preserve the old tool cache, apply all edits, log source identity. |
+| Exact recognized postimage | Return success without applying the edits twice. |
+| Stream emits its first stdout line | Emit `stream ready: first stdout line`, complete this listener's wait. |
+| Log process exits before readiness | Emit `log process exited before readiness`; retain downstream launch/discovery failure behavior. |
+| Discovery remains stalled | Existing deadline returns 124 after bounded cleanup; never label it a test pass. |
+
+Helper failures emit `::error title=flutter-ios-log-reader::...` and return 1;
+invalid CLI usage returns 2. No SDK download or network lookup occurs in the helper.
+
+### Good / Base / Bad Cases
+
+- Good: exact hosted SDK, rebuilt tool, stdout readiness before launch, VM URL,
+  `remote verified` and `All tests passed` in the complete flow.
+- Base: a second helper invocation recognizes its exact postimage and retains
+  the tool snapshot already rebuilt from that source.
+- Bad: call the helper locally, broaden version matching, treat process exit as
+  proof of a ready stream, or increase the test deadline to hide lost logs.
+
+### Tests Required
+
+Hosted Python tests cover original/postimage transforms, missing/duplicate
+anchors, malformed source, rejected environment/revision/path without mutation,
+cache preservation and repeated invocation. They check the inserted ordering and
+captured completer; the actual hosted iOS run compiles and exercises Dart behavior.
+
+Before merge, require eight PR validation jobs and a second successful iOS run on
+the same revision. Inspect traces for stdout readiness before `simctl launch`,
+VM Service discovery and every flow assertion. Then require the exact merged main
+revision's workflows to succeed. Repeated success is evidence of this repair;
+it is not a claim that hosted infrastructure cannot fail.
+
+### Wrong vs Correct
+
+Wrong: change `simulators.dart` while keeping the original cached tool snapshot,
+or assume a newer stable version contains the upstream fix without checking it.
+Correct: verify exact source identity, preserve/invalidate the old cache, apply
+the bounded backport and inspect complete hosted launch/test evidence.
