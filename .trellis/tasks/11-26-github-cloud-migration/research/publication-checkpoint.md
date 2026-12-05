@@ -138,3 +138,57 @@ Cleanup remains inventory only under `cleanup-procedure.md`. The D-drive source,
 15 linked worktrees, private backup and all five registered WSL backing roots
 remain intact. No local build/test/analyzer/install/artifact download or WSL
 operation occurred.
+
+## CI receipt 2026-12-05 - run 47061514375
+
+Read back from GitHub Actions on 2026-12-05 using:
+
+```powershell
+gh run view 47061514375 --json name,headSha,status,conclusion,createdAt,updatedAt,event
+gh run view 47061514375 --json jobs -q '.jobs[] | "\(.name): \(.conclusion)"'
+```
+
+- Workflow name: **Native libraries**.
+- Run ID: `47061514375`.
+- Event: `workflow_dispatch`.
+- headSha: `d3bb8fd7592fb0ea25ea02ed5d0b999926c97e03`.
+- Status: `completed`.
+- Conclusion: `success`.
+- Created at: `2026-12-03T07:52:16Z`.
+- Updated at: `2026-12-03T09:12:41Z`.
+
+Verbatim job conclusion list:
+
+```text
+Contract, bindings and native lock: success
+Host smoke test: success
+Android (3 ABIs): success
+iOS (device and simulator): success
+Dart analyze and tests: success
+OpenHarmony (2 ABIs): success
+Example Android APK: success
+Example iOS simulator build and test: success
+Publish release artifacts: skipped
+```
+
+Eight jobs succeeded; **Publish release artifacts** was **skipped**. This
+workflow-dispatch receipt does not establish release artifact publication.
+For this exact SHA, `Example Android APK: success` supersedes the earlier
+Android example dependency-resolution failure; the iOS simulator example job
+also reports success rather than the historical pending/cancelled result.
+
+**This is plugin/native + Linux host evidence and not six-platform app delivery.**
+Three mobile native producers and Linux host FFI do not establish six-platform
+packaging, installation or runtime. Windows/macOS native producers and desktop
+adapters, OHOS cloud app/runtime, signed device packages and app installers
+remain follow-ups; this receipt supplies no evidence closing those gaps.
+
+Only the Gate 2 baseline-limits checkbox in `../implement.md` is satisfied by
+this receipt. The two queries do not provide artifact names/IDs/expiry/digests
+or signing evidence, downstream consumer exact-candidate validation, push-gate
+verification, source/GitHub/target parity, or final ownership acknowledgement.
+All other unchecked gates remain open. The historical API-3 artifact expiry
+**2026-12-05** and the planning-only native-hydration follow-up are unchanged;
+this successful run does not replace the locked native identities or authorize
+pin promotion or payload removal. No local build, test, analyzer, dependency
+installation or artifact download was performed for this receipt.
