@@ -129,7 +129,7 @@ OpenHarmony 的 `path_provider_ohos` 依赖已在插件中声明。
 
 | 运行 | 触发 | 提交 | 状态 | 产物 |
 |---|---|---|---|---|
-| 47559209427 | `push` | `33170bb055cf9b2f9bcb88de2eeb856d7aaad0cb` | `in_progress`；7 个 job `success`，`Example iOS simulator build and test` `in_progress`，`Publish release artifacts` `skipped` | 4 个，2026-12-19 过期 |
+| 47559209427 | `push` | `33170bb055cf9b2f9bcb88de2eeb856d7aaad0cb` | `completed` / `success`；8 个 job `success`，`Publish release artifacts` `skipped` | 4 个，2026-12-19 过期 |
 | 47061514375 | `workflow_dispatch` | `d3bb8fd7592fb0ea25ea02ed5d0b999926c97e03` | `completed` / `success` | — |
 | 45999798442 | `push` | `93ec9e5be0b65be25b9f54bc3c713a6b614275c6` | `completed` / `success` | — |
 
@@ -142,7 +142,8 @@ OpenHarmony 的 `path_provider_ohos` 依赖已在插件中声明。
 | `qfli-git-ohos-33170bb055cf9b2f9bcb88de2eeb856d7aaad0cb` | 15949217426 | 2026-12-19T19:26:44Z |
 | `qfli-git-ios-33170bb055cf9b2f9bcb88de2eeb856d7aaad0cb` | 15948887983 | 2026-12-19T19:29:44Z |
 
-在上述快照时点，运行 47559209427 的 `Example iOS simulator build and test` 处于 `in_progress`，整体 conclusion 为空；`Publish release artifacts` 为 `skipped`。成功证据仅覆盖表中列出的提交。
+运行 47559209427 在 `2026-12-05T19:51:11Z` 结束，`status` 为 `completed`，`conclusion` 为 `success`。
+九个 job 中八个 `success`，`Example iOS simulator build and test`（`145798579751`）以 `success` 结束；`Publish release artifacts`（`145798581762`）为 `skipped`，这是 `push` 到 `main` 时 `refs/tags/native-v` 条件不满足的正常结果，不是发布证据。成功证据仅覆盖表中列出的提交。
 
 ## 引入插件
 
