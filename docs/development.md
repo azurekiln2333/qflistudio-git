@@ -83,6 +83,67 @@ OpenHarmony 的 `path_provider_ohos` 依赖已在插件中声明。
 当前基线保留和后续发布的审批边界见[云端执行规范](../.trellis/spec/backend/cloud-execution.md)。
 该规范列出命令参数、来源校验、Release 兼容性和产物保留要求，本页不重复这些契约。
 
+## Hosted validation record
+
+元数据读取时间为 2026-12-05T19:50:45Z（UTC）。以下状态是该时点的 GitHub Actions 快照，本机不执行构建或测试。
+
+### 工作流标识
+
+工作流名称为 `Native libraries`，定义在 [`native.yml`](../.github/workflows/native.yml)。
+`native.yml:4` 到 `native.yml:14` 声明三类触发：`push`（分支 `main`、`integration/**`、`release/**`，标签 `native-v*`）、`pull_request`（目标分支 `main`）、`workflow_dispatch`。
+
+### Job 列表
+
+九个 job，按 `native.yml` 中的定义顺序：
+
+| Job id | 名称 | `native.yml` 行 |
+|---|---|---|
+| `host-smoke` | Host smoke test | 33 |
+| `dart-checks` | Dart analyze and tests | 73 |
+| `android` | Android (3 ABIs) | 112 |
+| `ohos` | OpenHarmony (2 ABIs) | 161 |
+| `ios` | iOS (device and simulator) | 207 |
+| `native-lock` | Contract, bindings and native lock | 266 |
+| `example-android` | Example Android APK | 324 |
+| `example-ios` | Example iOS simulator build and test | 360 |
+| `release` | Publish release artifacts | 493 |
+
+### `Publish release artifacts` 在普通运行中跳过
+
+`native.yml:500` 的条件为 `if: ${{ !cancelled() && startsWith(github.ref, 'refs/tags/native-v') }}`。
+非 `native-v*` 标签的运行一律跳过该 job。已记录的三次运行均为 `skipped`。
+
+### 产物为未签名或 debug 签名
+
+按 `AGENTS.md`，仓库禁止存放签名密钥；正式签名由私有仓 `qflistudio-release` 负责，本仓库 CI 仅允许未签名或 debug 签名的包。
+发布 job 只做打包和上传：`native.yml:508` 压缩每个平台的目录，`native.yml:517` 创建或更新 GitHub Release，流程中没有签名步骤。
+这些产物用于验证，不是已签名的分发包。
+
+### 本机不执行构建和测试
+
+本地工作限于源码、文档和 Git 元数据。
+构建、测试、格式检查、静态分析、依赖安装和产物下载都在 GitHub 托管 runner 上执行。
+结果通过 `gh run list --branch main`、`gh run view <run-id> --json` 和 `gh api .../actions/runs/<run-id>/artifacts` 读取。
+
+### 已记录运行
+
+| 运行 | 触发 | 提交 | 状态 | 产物 |
+|---|---|---|---|---|
+| 47559209427 | `push` | `33170bb055cf9b2f9bcb88de2eeb856d7aaad0cb` | `in_progress`；7 个 job `success`，`Example iOS simulator build and test` `in_progress`，`Publish release artifacts` `skipped` | 4 个，2026-12-19 过期 |
+| 47061514375 | `workflow_dispatch` | `d3bb8fd7592fb0ea25ea02ed5d0b999926c97e03` | `completed` / `success` | — |
+| 45999798442 | `push` | `93ec9e5be0b65be25b9f54bc3c713a6b614275c6` | `completed` / `success` | — |
+
+运行 47559209427 的四个产物：
+
+| 产物 | 产物 id | 过期时间 |
+|---|---|---|
+| `qfli-git-android-33170bb055cf9b2f9bcb88de2eeb856d7aaad0cb` | 15950055094 | 2026-12-19T19:26:44Z |
+| `qfli-git-host-33170bb055cf9b2f9bcb88de2eeb856d7aaad0cb` | 15949386520 | 2026-12-19T19:23:27Z |
+| `qfli-git-ohos-33170bb055cf9b2f9bcb88de2eeb856d7aaad0cb` | 15949217426 | 2026-12-19T19:26:44Z |
+| `qfli-git-ios-33170bb055cf9b2f9bcb88de2eeb856d7aaad0cb` | 15948887983 | 2026-12-19T19:29:44Z |
+
+在上述快照时点，运行 47559209427 的 `Example iOS simulator build and test` 处于 `in_progress`，整体 conclusion 为空；`Publish release artifacts` 为 `skipped`。成功证据仅覆盖表中列出的提交。
+
 ## 引入插件
 
 目录名采用 `qflistudio-git`，Dart 包名保持 `qfli_git`。
