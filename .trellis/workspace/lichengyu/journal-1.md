@@ -89,3 +89,47 @@ Backport the exact Flutter 3.41.9 simulator log readiness barrier, pass two PR i
 ### Next Steps
 
 - Verify this final journal SHA workflow through gh; report exact SHA, run ID and conclusion in the pane without another receipt commit.
+
+
+## Session 3: Hosted validation evidence and publication handoff
+<!-- trellis-session: v=2 fp=1ee040f93877e0d6 -->
+
+**Date**: 2026-12-05
+**Task**: Hosted validation evidence and publication handoff
+**Branch**: `main`
+
+### Summary
+
+Record local and GitHub parity, the hosted validation record and the hosted evidence contract, and leave publication and handoff ownership as the single open external gate.
+
+### Main Changes
+
+- Record parity receipt at d3bb8fd and at the 33170bb tip: local HEAD equals origin/main, tree 497565e7 then 2e8bf26b, clean tree, GitHub-only remotes.
+- Document the Native libraries workflow in docs/development.md: nine jobs, push/pull_request/workflow_dispatch triggers, tag-only publisher, unsigned or debug-signed artifacts, four artifacts expiring 2026-12-19.
+- Add cloud-execution section 10 as the executable contract for hosted validation and evidence reading, citing AGENTS.md lines 28 to 33, 57 to 61 and 63 to 65.
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `f4c9291` | docs(trellis): record parity at current tip 33170bb |
+| `c225541` | docs(ci): document hosted validation record |
+| `f1bdd0c` | docs(spec): document hosted validation and evidence rules |
+
+### Testing
+
+- [OK] Parity verified read-only at d3bb8fd7592fb0ea25ea02ed5d0b999926c97e03: local HEAD equals origin/main equals GitHub refs/heads/main, tree 497565e7561749a544f0df6959060ab7b29686aa on both sides, empty porcelain status.
+- [OK] Run 47061514375 (Native libraries, workflow_dispatch) completed success at d3bb8fd7592fb0ea25ea02ed5d0b999926c97e03.
+- [OK] Run 47559209427 (Native libraries, push) completed success at 33170bb055cf9b2f9bcb88de2eeb856d7aaad0cb; artifacts 15950055094 android, 15949386520 host, 15949217426 ohos, 15948887983 ios all expiring 2026-12-19.
+- [PENDING] Run 47562712243 (Native libraries, push) queued at c9a1123978a9289071df9d5b8d0ba49ee28ce7e0.
+- [OK] w6N:p1 is absent: herdr pane get w6N:p1 returns pane_not_found and the 18 registered workspaces contain no w6N.
+- [OK] All validation read run IDs, job conclusions, artifact IDs and expiries through gh; no build, test or install ran locally.
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- Resolve the single open gate: publication and handoff ownership decision, since the recorded 93ec9e5 acknowledgement cannot transfer to a current SHA while no recipient pane exists.
+- Read run 47562712243 to completion through gh and record its exact-SHA conclusion.
