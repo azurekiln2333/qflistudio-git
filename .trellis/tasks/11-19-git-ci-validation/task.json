@@ -12,7 +12,7 @@
   "assignee": "lcy",
   "createdAt": "2026-11-19",
   "completedAt": null,
-  "branch": "integration/git-ci",
+  "branch": "main",
   "base_branch": "main",
   "worktree_path": null,
   "commit": null,

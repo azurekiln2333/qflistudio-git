@@ -9,6 +9,8 @@
 
 ## 0. 全体规则（写进每份派工说明）
 
+> 2026-12-05 历史备注：本节与下面第 3 节的产物导入步骤是当时并行派工的原始规则，保留原文不改写。其中“不提交预编译库”的禁令只适用于那轮 Pi 分支产出；七个已跟踪的 API 3 库、锁和 XCFramework plist 由 `AGENTS.md`「Migration-only native baseline exception」按字节保留，并由 `.trellis/spec/backend/cloud-execution.md` 第 3 节「Current native baseline versus deferred publication」固定。该例外不许新增或重建二进制。
+
 - 禁止 `git reset`、`git checkout --`、`git restore`、`git stash`、`git clean`、切换分支、改写历史。
 - 只在自己的 worktree 和分支里工作。不改其他 Pi 负责的文件。
 - 提交信息用 Conventional Commits，只写标题和正文。不加 `Co-Authored-By`，不加 Generated with。
@@ -18,11 +20,13 @@
 
 ## 1. 基线（大脑）
 
-- [ ] 写根目录 `.gitignore`。
-- [ ] 把默认分支设为 `main`，做初始提交（Trellis 脚手架 + 任务文件）。
-- [ ] 添加远端 `origin` = `https://github.com/azurekiln2333/qflistudio-git.git`，推送 `main`。
-- [ ] 建集成分支 `integration/git-ci`。
-- [ ] 为 4 个 Pi 建 worktree：`D:\MyNewProjects\_wt\qfli_git\pi-{a,b,c,d}`，分支 `wt/pi-{a,b,c,d}`，基于 `main`。
+> 2026-12-05 按 `research/reconciliation.md` 的只读核对结果勾选；未勾选项只在核验过的证据前勾。
+
+- [x] 写根目录 `.gitignore`。证据：已跟踪，`git log -- .gitignore` 首条为 `c1d73d1 chore: ignore pubspec lock files`。
+- [x] 把默认分支设为 `main`，做初始提交（Trellis 脚手架 + 任务文件）。证据：`git log --reverse` 首条为 `77c3015 chore: bootstrap qfli_git with Trellis and mobile git plan`。
+- [x] 添加远端 `origin` = `https://github.com/azurekiln2333/qflistudio-git.git`，推送 `main`。证据：`git remote -v` 只有 origin，fetch/push 均为该 URL；`git ls-remote --heads origin` 为 `d3bb8fd…refs/heads/main`。
+- [x] 建集成分支 `integration/git-ci`。证据：`branches-disposition.md` 记为 `origin/main` 祖先；本机与远端现只余 `main`（`git ls-remote --heads origin` 单行）。
+- [x] 为 4 个 Pi 建 worktree：`D:\MyNewProjects\_wt\qfli_git\pi-{a,b,c,d}`，分支 `wt/pi-{a,b,c,d}`，基于 `main`。证据：旧路径 `D:\MyNewProjects\_wt\qfli_git\pi-*` 已不存在；迁移后的三个 detached worktree 仍登记且已移到 `E:\MyNewProjects\Temp\ARecyclerBin\`（`git worktree list`）。
 
 ## 2. 第一轮：并行实现
 
@@ -44,11 +48,13 @@
 
 ## 3. 大脑审查与集成
 
-- [ ] 逐个审查 4 个分支的差异和 `PI_REPORT.md`。
-- [ ] 按 A → C → B → D 顺序合入 `integration/git-ci`。
-- [ ] 本机跑：`flutter analyze`、`flutter test`、`python -m unittest discover -s tool/ci`。
-- [ ] 推送 `integration/git-ci`，手动触发 CI。CI 失败时，把失败任务和日志摘要派给对应 Pi 修复。
-- [ ] CI 全绿后，下载产物，用 `import_artifacts.py` 导入，提交预编译库和 `native_libs.lock.json`。
+- [ ] 逐个审查 4 个分支的差异和 `PI_REPORT.md`。未勾：只能证明四个合入 SHA（`605ee31`/`8331a9d`/`63594f6`/`7c7f4be`）均为 `HEAD` 祖先；审查动作本身不产生可核验的仓库记录，不据此勾选。
+- [ ] 按 A → C → B → D 顺序合入 `integration/git-ci`。未勾：四个 SHA 已全部在 `main` 历史上，但合并顺序无法从线性提交历史还原（`git merge-base --is-ancestor` 只证明包含关系）。
+- [ ] 本机跑：`flutter analyze`、`flutter test`、`python -m unittest discover -s tool/ci`。未勾：用户要求不在本机运行分析或测试，改由 GitHub Actions（`native.yml` 的 `Dart analyze and tests` 任务）执行。
+- [ ] 推送 `integration/git-ci`，手动触发 CI。CI 失败时，把失败任务和日志摘要派给对应 Pi 修复。未勾：该分支已不再存在（`git ls-remote --heads origin` 只返回 `refs/heads/main`），后续验证走 `main` 的 push 与 `pull_request` 触发的 `Native libraries`。
+- [ ] CI 全绿后，下载产物，用 `import_artifacts.py` 导入，提交预编译库和 `native_libs.lock.json`。**已被下文取代，保留为历史**。未勾：这一步要求的“CI 全绿后下载并提交产物”已被 `AGENTS.md` 的 migration-only native baseline exception 取代——当时提交的七个库、锁和 plist 按字节保留，禁止再经此路径新增或替换二进制；且 run `47061514375`（`d3bb8fd`）的 `Publish release artifacts` 为 `skipped`，发布侧未验证。
+
+> 未勾项的补证方式：`gh run list --branch main --json databaseId,workflowName,headSha,conclusion`。2026-12-05 该列表里只有 `Native libraries`，`d3bb8fd` 与 `53a32c5` 为 `success`；其余 workflow 是否触发未验证到此步。
 
 回退点：集成分支每合入一个 Pi 打一个本地记录（提交 SHA 写进本文件末尾）。合入出错时，在新分支上重新合入，不改写历史。
 
@@ -65,17 +71,17 @@
 
 ## 5. 第三轮：真机全流程
 
-- [ ] Android 真机（已连接）：安装 example，跑全流程和 `integration_test`，截图。
-- [ ] 鸿蒙真机（需用户接上设备并提供测试仓库和令牌）：安装 example，跑全流程和 `integration_test`，截图。push 后在 GitHub 网页确认合并提交。
-- [ ] 记录包体数据（`prd.md` A6），写进 `research/size-report.md`。
+- [ ] Android 真机（已连接）：安装 example，跑全流程和 `integration_test`，截图。未勾：run `47061514375` 的 `Example Android APK` 只产 debug APK 并上传，无真机安装或截图证据。
+- [ ] 鸿蒙真机（需用户接上设备并提供测试仓库和令牌）：安装 example，跑全流程和 `integration_test`，截图。未勾：run `47061514375` 的 `OpenHarmony (2 ABIs)` 只构建库；无 cloud HAP 构建、无签名 HAP、无设备运行证据。
+- [ ] 记录包体数据（`prd.md` A6），写进 `research/size-report.md`。未勾：`research/size-report.md` 在任务目录中不存在（`Get-ChildItem -Recurse`）。
 
 ## 6. 大脑复查与收尾
 
-- [ ] 复查全部截图和报告，包括示例应用的 UI/UX。
-- [ ] 把 `integration/git-ci` 合入 `main`，推送。
-- [ ] 打标签 `native-v0.1.0`，确认 Release 产物。
-- [ ] 更新 `.trellis/spec/`：记录原生构建和 FFI 插件的约定。
-- [ ] 更新父任务的任务地图。
+- [ ] 复查全部截图和报告，包括示例应用的 UI/UX。未勾：本任务 `research/` 下无截图；第 5 节真机项仍未完成。
+- [x] 把 `integration/git-ci` 合入 `main`，推送。证据：四个合入 SHA 均为 `main` 祖先，且 `main` == `origin/main` == `d3bb8fd`（`git status -b` 输出 `## main...origin/main`）。
+- [ ] 打标签 `native-v0.1.0`，确认 Release 产物。未勾：标签存在（`ef6f3f5`）但记录为失败并由 `native-v0.1.1` 取代；`gh release list` 只有 `native-v0.1.1`。
+- [ ] 更新 `.trellis/spec/`：记录原生构建和 FFI 插件的约定。未勾：`.trellis/spec/` 下只有通用的 backend/frontend/guides 文件，无原生构建或 FFI 插件约定条目。
+- [ ] 更新父任务的任务地图。未勾：本核对未修改 `.trellis/tasks/11-19-mobile-git/`，任务地图更新仍待父任务负责人确认。
 
 ## 集成记录
 
