@@ -25,7 +25,7 @@ Retain the schema-2/API-3 lock, public CA, all seven tracked native libraries an
 
 ## Existing evidence and exact platform gaps
 
-Copied from migration `research/unified-cloud.md` (2026-11-27 metadata snapshot) and its `ci.md`/`coordination.md` sources. These are historical baseline findings, **not** current consumer inspection or new follow-up validation. Latest recorded run `44872145265` at full plugin SHA `697291a27818612ae9dc53d83d4f99fa5887908e` failed only in Example Android APK; prior same-SHA run `44867887807` passed all eight non-release jobs. Run `44863517943` supplied the committed mobile payloads; the overall run failed other checks. All release jobs in those runs were skipped.
+Copied from migration `research/unified-cloud.md` (2026-11-27 metadata snapshot) and its `ci.md`/`coordination.md` sources. These are historical baseline findings, **not** current consumer inspection or new follow-up validation. Superseding current facts (reconciled 2026-12-05, see `../11-19-git-ci-validation/research/reconciliation.md`): `main` is the only local and remote branch at `d3bb8fd`, equal to `origin/main`; `Native libraries` run `47061514375` on `d3bb8fd` is `success` with `Publish release artifacts` `skipped`. The runs cited below predate that baseline. Latest recorded run `44872145265` at full plugin SHA `697291a27818612ae9dc53d83d4f99fa5887908e` failed only in Example Android APK; prior same-SHA run `44867887807` passed all eight non-release jobs. Run `44863517943` supplied the committed mobile payloads; the overall run failed other checks. All release jobs in those runs were skipped.
 
 | Platform | Plugin/native baseline | Flutter/example/runtime boundary | App-owned deliverable, not established here |
 | --- | --- | --- | --- |
@@ -33,7 +33,7 @@ Copied from migration `research/unified-cloud.md` (2026-11-27 metadata snapshot)
 | Linux | Ubuntu x86_64 host `.so`, C smoke, real FFI Dart tests succeed | `QFLI_GIT_LIBRARY` override only; no Linux adapter/desktop package | Linux application/distribution package |
 | macOS | Apple CMake support is not a macOS producer; runner builds iOS | No macOS adapter/podspec/default dylib loader or macOS runtime job | macOS app/DMG, signing and notarization |
 | iOS | XCFramework: device arm64; simulator arm64+x86_64; minimum iOS 13 | Adapter, metadata/export checks and simulator integration pass; no uploaded example app archive | Signed device IPA, provisioning and device-runtime acceptance |
-| Android | `.so`: arm64-v8a, armeabi-v7a, x86_64; API 24; 16-KiB checks pass | Adapter exists; debug APK build latest fails, prior same SHA passes; no emulator integration or APK upload | Production APK/AAB, release signing and installed runtime |
+| Android | `.so`: arm64-v8a, armeabi-v7a, x86_64; API 24; 16-KiB checks pass | Adapter exists; current `d3bb8fd` run `47061514375` builds the example debug APK successfully (the dated APK failure is historical, see signing/runtime limits); no emulator integration or APK upload | Production APK/AAB, release signing and installed runtime |
 | OHOS | `.so`: arm64-v8a, x86_64; 16-KiB checks pass | Adapter/HAR packaging configuration exists; no cloud Flutter HAP build/runtime | Compatible full SDK/toolchain, signed HAP and device runtime |
 
 This establishes **three mobile native producers plus Linux host validation**, not six packaged adapters, six installers or six installed-runtime passes. A macOS runner building iOS does not count as macOS plugin support.
@@ -41,7 +41,7 @@ This establishes **three mobile native producers plus Linux host validation**, n
 Signing/runtime limits from the same snapshot:
 
 - Repository Actions secrets metadata returned zero repository secrets; organization/environment secrets and external signing services were not inspected. Production signing is not established by that count.
-- Android debug builds are not production signing. The latest failure was Kotlin 2.0.21 dependency resolution in Flutter's included Gradle build before app compilation; prior same-SHA success supports, but does not prove, a transient cause. No fix/retry is certified here.
+- Android debug builds are not production signing. The 2026-11-27 failure was Kotlin 2.0.21 dependency resolution in Flutter's included Gradle build before app compilation; prior same-SHA success supports, but does not prove, a transient cause. No fix/retry is certified from those runs. On the current baseline, run `47061514375` job `Example Android APK` built the example debug APK successfully; that is still a debug build, not production signing or installed-runtime acceptance.
 - iOS `--simulator --no-codesign` is not a signed device IPA. Existing file-URL integration is not authenticated HTTPS/concurrent-TLS runtime proof.
 - OHOS native CI used OpenHarmony 5.0 native SDK while the example targets HarmonyOS 5.1/API 18 with empty signing configuration. A historical unsigned spike HAP is not current plugin/device-runtime acceptance.
 - Windows installer trust, macOS signing/notarization and full app installers remain app-owner/unverified. Latest native artifacts are not uploaded APK/app/HAP installer packages.
@@ -64,7 +64,7 @@ The source snapshot reported every row `expired=false`, with **14-day retention*
 | `44863517943` | `14690798370` | `qfli-git-ios-194a6c9dd70873a472e441b67875766541572372` | 5007185 | 2026-12-05 03:57:17Z |
 | `44863517943` | `14690599001` | `qfli-git-ohos-194a6c9dd70873a472e441b67875766541572372` | 4270234 | 2026-12-05 03:58:03Z |
 
-Only release listed in the baseline was `native-v0.1.1`, published 2026-11-19 11:12:14Z at `85406ecf4e299c4ca0606b3b70540ca386dad6f0`: Android/iOS/OHOS zips plus `SHA256SUMS`, no desktop or app installers. A durable immutable API 3 release/read-only clean-checkout hydration was not demonstrated. Artifact expiry is a follow-up risk, not authorization to promote pins or delete tracked fallback payloads.
+Only release listed in any inspected baseline is `native-v0.1.1`, published 2026-11-19 11:12:14Z at `85406ecf4e299c4ca0606b3b70540ca386dad6f0`: Android/iOS/OHOS zips plus `SHA256SUMS`, no desktop or app installers. `gh release list` on 2026-12-05 still returns only `native-v0.1.1`. A durable immutable API 3 release/read-only clean-checkout hydration is not demonstrated: `Native libraries` run `47061514375` on `d3bb8fd` is `success` overall, but its `Publish release artifacts` job is `skipped`, so nothing was published. Artifact expiry is a follow-up risk, not authorization to promote pins or delete tracked fallback payloads.
 
 ## Acceptance criteria
 
