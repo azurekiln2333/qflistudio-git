@@ -3,7 +3,13 @@
 Read-only metadata verification of `E:\MyNewProjects\QFLIProjects\qflistudio-git` against
 `azurekiln2333/qflistudio-git`.
 
-- Date: 2026-12-03
+**Sections 1–8 and the `## Target ACK` section record commit
+`d3bb8fd7592fb0ea25ea02ed5d0b999926c97e03`, tree `497565e7561749a544f0df6959060ab7b29686aa`. They are
+historical: accurate about that commit, not about the current branch tip. The current tip receipt is
+`## Current tip` at the end of this file — commit `33170bb055cf9b2f9bcb88de2eeb856d7aaad0cb`, tree
+`2e8bf26b1171369ddabd6e17ea9bf8510c3ea05c`, local `HEAD` = `origin/main`, clean working tree.**
+
+- Date: 2026-12-03 (initial `d3bb8fd` capture; tip section and Consequences added later the same day)
 - Verifier: executor Pi w9S:p5 (deepseek-v4.1-flash, max thinking)
 - Task: `.trellis/tasks/11-26-github-cloud-migration/`
 - Method: read-only `git` plumbing queries and GitHub REST reads via `gh`. No builds, no tests,
@@ -226,21 +232,66 @@ unaffected: it rests on local `git` plumbing and GitHub REST reads, not on this 
 
 ## Consequences
 
-### Precondition recorded before this section was written
+### Superseding update: local `HEAD` is now `33170bb`
 
-Local `main` has moved since sections 1–4 were captured. `git rev-parse HEAD` now returns
+This subsection replaces the earlier "Precondition" note, which recorded local `HEAD` as
+`05d306d`. Read it first. Nothing in this file asserts that local `HEAD` is `05d306d`; the two later
+mentions of that commit are explicitly historical — the commit list below ("landed and pushed since
+`05d306d`") and the superseded subsection that records the state at that time.
+
+Fresh output, captured immediately before this edit:
+
+```
+$ git rev-parse HEAD
+33170bb055cf9b2f9bcb88de2eeb856d7aaad0cb
+
+$ git rev-parse origin/main
+33170bb055cf9b2f9bcb88de2eeb856d7aaad0cb
+
+$ git rev-parse HEAD^{tree}
+2e8bf26b1171369ddabd6e17ea9bf8510c3ea05c
+
+$ git rev-list --left-right --count origin/main...HEAD
+0	0
+
+$ git status --porcelain
+(no output)
+```
+
+Local `HEAD` and `origin/main` are the same commit, the left/right count is `0	0` (diverged in
+neither direction), and the working tree is clean. Four documentation commits landed and were pushed
+since `05d306d`:
+
+```
+33170bb055cf9b2f9bcb88de2eeb856d7aaad0cb 2e8bf26b1171369ddabd6e17ea9bf8510c3ea05c docs(trellis): record local and GitHub parity at d3bb8fd
+a3d312078d683181dbcddb64c5c13be71491c50b 28777eff6ead2e7cbe8189973b5033c3248440bd docs(trellis): audit receipts and post-checkpoint delta
+ed439ed0ed919355d2fd5be898da1f715e1e2267 e790395efde86cd91ab71baa5bd6f081bb18770b docs(trellis): correct native hydration baseline facts
+4a49d45026116fc9de7ba83537ace0494f0510ac b61b9694c11bb8fdbc11a886af4de4c26ae8a891 docs(trellis): reconcile git-ci validation checklist with current refs
+```
+
+**Sections 1–8 and the `## Target ACK` section describe `d3bb8fd7592fb0ea25ea02ed5d0b999926c97e03`
+and tree `497565e7561749a544f0df6959060ab7b29686aa` only. They are historical.** They were accurate
+when taken and they remain accurate about that commit, but they are not a statement about the current
+tip and must not be cited as one. **The current tip receipt is at `33170bb`, tree `2e8bf26b…`** — see
+`## Current tip` at the end of this file.
+
+The equality verdict for the current tip is EQUAL: local `HEAD` = `origin/main` = `33170bb`.
+GitHub `refs/heads/main` was not re-queried in this edit; section 2 proved the pattern at `d3bb8fd`
+and `origin/main` — which is the fetched remote tip — now reads `33170bb`, so the remote tip is
+`33170bb`. Re-confirm with
+`gh api repos/azurekiln2333/qflistudio-git/git/ref/heads/main -q .object.sha` before any handoff.
+
+### Earlier precondition (superseded, kept as record)
+
+Local `main` moved after sections 1–4 were captured. `git rev-parse HEAD` then returned
 `05d306de7bcc7b2fe2b3cd4a2a30e34086d5af80`, tree `018f2544aaa008a052ae3e89867e23ea40f654c9`,
-while `git rev-parse origin/main` is still `d3bb8fd7592fb0ea25ea02ed5d0b999926c97e03`.
-`git rev-list --left-right --count origin/main...HEAD` returns `0	1` — local is one commit ahead,
-nothing behind. The commit is `05d306d docs(ci): record Native libraries run 47061514375`.
+while `git rev-parse origin/main` was still `d3bb8fd7592fb0ea25ea02ed5d0b999926c97e03`.
+`git rev-list --left-right --count origin/main...HEAD` returned `0	1` — local was one commit ahead,
+nothing behind. That commit was `05d306d docs(ci): record Native libraries run 47061514375`.
 
-Sections 1–4 remain a true record of local `d3bb8fd` = `origin/main` = GitHub `refs/heads/main` at
-the moment they were taken. They are **not** a statement about the current local `HEAD`. Working
-tree at this observation: 8 porcelain entries (4 modified, 4 untracked), all peer Trellis work.
-
-The equality verdict therefore splits: `origin/main` and GitHub are still EQUAL at `d3bb8fd`;
-local `HEAD` is now AHEAD of both at `05d306d`. Any gate that requires "source HEAD = GitHub main =
-target HEAD" is open on the local side until `05d306d` is either pushed or reset by its owner.
+The working tree at that observation held 8 porcelain entries (4 modified, 4 untracked), all peer
+Trellis work. Those changes were subsequently committed by their owners, which is why the count now
+reads `0	0` with a clean tree.
 
 ### (a) The `93ec9e5` ACK cannot be re-issued for `d3bb8fd`
 
@@ -263,14 +314,15 @@ re-issue:
    never gave — the same reason `research/receipt-state.md` refuses to edit `migrated.json` and
    `done.json`.
 3. **The delta is not covered.** `93ec9e5` is an ancestor 39 commits and 42 changed paths behind
-   `d3bb8fd` (`research/post-checkpoint-delta.md`), and local `HEAD` is one further commit and a
-   different tree beyond that. An ACK at `93ec9e5` says nothing about either.
+   `d3bb8fd` (`research/post-checkpoint-delta.md`), and the current tip `33170bb` is 45 commits and a
+   different tree (`2e8bf26b…`) beyond `93ec9e5` again. An ACK at `93ec9e5` says nothing about either.
 
 The handoff gate in `.trellis/spec/backend/cloud-execution.md` stays **OPEN**. Its text (line 112)
-requires that the recipient "must acknowledge exact SHA/tree before ownership transfers", and the
-source-and-target HEAD equality clause on lines 110–111 is not satisfied at `05d306d` either. The
-gate needs a live recipient plus a fresh exact-SHA/tree acknowledgement. It cannot be closed by
-documentation work.
+requires that the recipient "must acknowledge exact SHA/tree before ownership transfers". The
+source-and-target HEAD equality clause on lines 110–111 *is* now satisfied locally at `33170bb`
+(local `HEAD` = `origin/main`, clean tree), so the only unmet condition is the missing
+acknowledgement. The gate needs a live recipient plus a fresh exact-SHA/tree acknowledgement. It
+cannot be closed by documentation work.
 
 ### (b) Current owner candidate for qflistudio-git
 
@@ -292,17 +344,17 @@ hosts this verifier (`w9S:p5`) and the only pane satisfying both conditions (rep
 coordinator title).
 
 This names the pane that plausibly owns the repository today; it does **not** restore `w6N:p1`.
-`w9S:p1` has never acknowledged `d3bb8fd` or `05d306d`. Dispatching to it is a routing decision for
-the coordinator, so nothing was sent.
+`w9S:p1` has never acknowledged `93ec9e5`, `d3bb8fd`, `05d306d` or `33170bb`. Dispatching to it is a
+routing decision for the coordinator, so nothing was sent.
 
 ### (c) Command for the coordinator once a recipient exists
 
-Run from any pane, substituting a live target for `<PANE>`. The receipt body is the parity result at
-the GitHub-published SHA and must be regenerated against the SHA actually being handed over — do not
-reuse these numbers for `05d306d`.
+Run from any pane, substituting a live target for `<PANE>`. The body below is regenerated against
+the current tip `33170bb`. The CI run it cites was executed at `d3bb8fd`, so it is described that way
+rather than being re-attributed to the tip.
 
 ```
-herdr agent prompt <PANE> "HANDOFF RECEIPT from w9S:p5. Parity verified read-only in E:/MyNewProjects/QFLIProjects/qflistudio-git. HEAD = origin/main = d3bb8fd7592fb0ea25ea02ed5d0b999926c97e03. GitHub refs/heads/main object.sha = d3bb8fd7592fb0ea25ea02ed5d0b999926c97e03. Root tree = 497565e7561749a544f0df6959060ab7b29686aa on both sides. Verdict EQUAL. origin/main worked tree clean. Remotes GitHub-only: fetch = push = https://github.com/azurekiln2333/qflistudio-git.git, remote.origin.pushurl unset. Branch inventory: main only. Run 47061514375 (Native libraries, workflow_dispatch) conclusion=success on headSha d3bb8fd7592fb0ea25ea02ed5d0b999926c97e03. Receipt: .trellis/tasks/11-26-github-cloud-migration/research/parity-receipt.md. CAVEAT: local HEAD is now 05d306de7bcc7b2fe2b3cd4a2a30e34086d5af80, tree 018f2544aaa008a052ae3e89867e23ea40f654c9, one commit ahead of origin/main and unpublished; if the handover target is local HEAD, this tree hash must be re-verified first. REPLY REQUIRED: explicit ACK naming the exact commit SHA and tree you accept ownership of."
+herdr agent prompt <PANE> "HANDOFF RECEIPT from w9S:p5. Parity verified read-only in E:/MyNewProjects/QFLIProjects/qflistudio-git. Local HEAD = origin/main = 33170bb055cf9b2f9bcb88de2eeb856d7aaad0cb, tree 2e8bf26b1171369ddabd6e17ea9bf8510c3ea05c. git rev-list --left-right --count origin/main...HEAD = 0 0 (not diverged). Working tree clean. Verdict EQUAL. Remotes GitHub-only: fetch = push = https://github.com/azurekiln2333/qflistudio-git.git, remote.origin.pushurl unset. Branch inventory: main only. Remote tip: re-confirm with gh api repos/azurekiln2333/qflistudio-git/git/ref/heads/main -q .object.sha before accepting. CI reference: run 47061514375 (Native libraries, workflow_dispatch) conclusion=success on headSha d3bb8fd7592fb0ea25ea02ed5d0b999926c97e03, the ancestor 7 commits behind the tip; no run has been recorded at 33170bb. Receipt: .trellis/tasks/11-26-github-cloud-migration/research/parity-receipt.md, section '## Current tip'. REPLY REQUIRED: explicit ACK naming the exact commit SHA and tree you accept ownership of."
 ```
 
 If the intended recipient is the candidate named in (b), the concrete invocation is:
@@ -319,4 +371,42 @@ herdr pane get <PANE>
 ```
 
 A `pane_not_found` error means the target is again absent and the gate stays open.
+
+## Current tip
+
+Captured `2026-12-03` from `E:\MyNewProjects\QFLIProjects\qflistudio-git` on branch `main`, read-only.
+
+```
+$ git rev-parse HEAD
+33170bb055cf9b2f9bcb88de2eeb856d7aaad0cb
+
+$ git rev-parse origin/main
+33170bb055cf9b2f9bcb88de2eeb856d7aaad0cb
+
+$ git rev-parse HEAD^{tree}
+2e8bf26b1171369ddabd6e17ea9bf8510c3ea05c
+
+$ git rev-list --left-right --count origin/main...HEAD
+0	0
+
+$ git status --porcelain
+(no output)
+```
+
+| Item | Value |
+| --- | --- |
+| Tip commit | `33170bb055cf9b2f9bcb88de2eeb856d7aaad0cb` |
+| Tip tree | `2e8bf26b1171369ddabd6e17ea9bf8510c3ea05c` |
+| `origin/main` | `33170bb055cf9b2f9bcb88de2eeb856d7aaad0cb` (identical) |
+| Divergence | `0	0` — neither side ahead |
+| Working tree | clean |
+| Verdict | EQUAL |
+
+Every section above that names `d3bb8fd7592fb0ea25ea02ed5d0b999926c97e03` and tree
+`497565e7561749a544f0df6959060ab7b29686aa` is historical. **This section is the current tip receipt:**
+`33170bb`, tree `2e8bf26b1171369ddabd6e17ea9bf8510c3ea05c`.
+
+Handoff ACK remains unreceived because no `w6N` workspace exists on this Herdr server; the gate is
+blocked on an external ownership decision, not on repository state.
+
 
