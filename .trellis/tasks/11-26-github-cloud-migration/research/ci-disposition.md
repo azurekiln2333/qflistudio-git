@@ -229,6 +229,81 @@ validation receipt for this commit.
 run produces no failure log, so there is no error line to record. No workflow or
 product change was made.
 
+### Cancellation cause, quoted from `.github/workflows/native.yml` lines 19-21
+
+```yaml
+concurrency:
+  group: native-${{ github.ref }}
+  cancel-in-progress: true
+```
+
+`git blame -L 19,21 -- .github/workflows/native.yml` attributes all three lines to
+`a7c6bc32` (2026-11-19). Because `github.ref` is `refs/heads/main` for every push
+to `main`, each new push joins the same concurrency group and cancels the running
+member. Run `47564438047` at `bc6599e` was superseded by run `47565375939` at
+`dd5c99d`, which entered the same group on the next push.
+
+A cancelled run is neither a failure nor a pass. Its six completed jobs
+(Contract/bindings/native lock, Host smoke test, Android 3 ABIs, iOS device and
+simulator, Dart analyze and tests, OpenHarmony 2 ABIs) are genuine `success`
+results at `bc6599e`, and `Publish release artifacts` is `skipped` by the
+`refs/tags/native-v` guard. The two example-app jobs, `Example Android APK`
+(`145814028958`) and `Example iOS simulator build and test` (`145814523844`), were
+cancelled mid-flight and therefore prove nothing about the example applications.
+This receipt claims no example-app evidence and no completed-run green for
+`bc6599e`.
+
+## Final state - run 47565375939
+
+**Verified completed-run verdict: `cancelled`.** Same concurrency mechanism as
+above: this run at `dd5c99d` was superseded by run `47565837391` at `ce8d5b7`,
+which joined the same `native-${{ github.ref }}` group on the next push to `main`.
+
+- Workflow: **Native libraries**; run `47565375939`, attempt `1`.
+- Event/branch: `push` / `main`.
+- Exact head SHA: `dd5c99dbffb17cde1b07bde1333ecc51ce686119`.
+- Created at: `2026-12-05T20:26:01Z`; updated/completed at `2026-12-05T20:31:08Z`.
+- Run status/conclusion: `completed` / `cancelled`.
+- Job counts: 9 total, 2 `success`, 7 `cancelled`, 0 `skipped`, 0 `failure`.
+
+| Job | Job ID | Status | Conclusion | Started (UTC) | Completed (UTC) |
+| --- | --- | --- | --- | --- | --- |
+| Host smoke test | `145816796088` | completed | success | 20:29:48 | 20:30:22 |
+| Contract, bindings and native lock | `145816796336` | completed | success | 20:29:55 | 20:30:01 |
+| Android (3 ABIs) | `145817106502` | completed | **cancelled** | 20:30:43 | 20:31:07 |
+| iOS (device and simulator) | `145817106526` | completed | **cancelled** | 20:30:22 | 20:30:52 |
+| OpenHarmony (2 ABIs) | `145817106557` | completed | **cancelled** | 20:30:22 | 20:30:52 |
+| Dart analyze and tests | `145817107020` | completed | **cancelled** | 20:30:22 | 20:30:52 |
+| Example iOS simulator build and test | `145817267229` | completed | **cancelled** | 20:30:53 | 20:30:52 |
+| Example Android APK | `145817344386` | completed | **cancelled** | 20:31:08 | 20:31:07 |
+| Publish release artifacts | `145817344826` | completed | **cancelled** | 20:31:08 | 20:31:07 |
+
+Here `Publish release artifacts` was itself cancelled rather than skipped, so even
+the tags guard result is absent from this attempt. Only the contract and host
+jobs finished; every producer build job was cut off. This run therefore proves
+the contract/bindings/lock and host smoke checks at `dd5c99d` and nothing else:
+not the three native producers, not the analyzer/tests job, not the example apps,
+not release publication.
+
+### Sequence of superseded tips
+
+Four consecutive tip runs were cancelled by the next push within the same
+concurrency group, leaving a single green tip run in the sequence:
+
+| Run | Head SHA | Conclusion | Success | Cancelled | Skipped |
+| --- | --- | --- | ---: | ---: | ---: |
+| `47562712243` | `c9a1123` | success | 8 | 0 | 1 |
+| `47563902158` | `1e18703` | cancelled | 2 | 7 | 0 |
+| `47564438047` | `bc6599e` | cancelled | 6 | 2 | 1 |
+| `47565375939` | `dd5c99d` | cancelled | 2 | 7 | 0 |
+| `47565837391` | `ce8d5b7` | pending at write time | — | — | — |
+
+Only `47562712243` at `c9a1123` is a completed green run with all eight
+validation jobs successful. Documentation-only pushes after that SHA keep
+cancelling their own predecessors, so no later tip has a finished green run. Any
+claim that a later tip passed validation is false until one run reaches
+`completed` / `success` without being superseded.
+
 Two consecutive tip runs are cancelled rather than green: `47563902158` at
 `1e18703` (2 success, 7 cancelled) and `47564438047` at `bc6599e` (6 success,
 2 cancelled, 1 skipped). The only green tip run in this sequence remains
