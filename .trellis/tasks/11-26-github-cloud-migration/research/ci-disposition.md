@@ -313,3 +313,43 @@ by `bc6599e`, and `bc6599e` by `dd5c99d` (run `47565375939`). The cancellation
 cause is therefore supersession by the next push, not a check failure. This
 receipt does not claim `bc6599e` or `1e18703` passed validation; their newest
 attempts were cancelled before the example-app jobs finished.
+
+## Final state - run 47566013690 (main tip)
+
+**Completed green run at main tip `6c73d4d`.** Captured with
+`gh run view 47566013690 --json databaseId,headSha,event,status,conclusion,createdAt,updatedAt,jobs`.
+This is the completed `success` run for the current main tip, reached after the
+concurrency-cancelled successors described above; it is the tip successor to the
+last green run `47562712243` at `c9a1123`.
+
+- Workflow: **Native libraries**; run `47566013690`, attempt `1`.
+- Event/branch: `push` / `main`.
+- Exact head SHA: `6c73d4d7c1f89357cd0827af213d495f2a4bece5`.
+- Created at: `2026-12-05T20:32:36Z`; updated/completed at `2026-12-05T20:45:58Z`.
+- Run status/conclusion: `completed` / `success`.
+- Job counts: 9 total, 8 `success`, 1 `skipped`, 0 `cancelled`, 0 `failure`.
+
+| Job | Job ID | Status | Conclusion | Started (UTC) | Completed (UTC) |
+| --- | --- | --- | --- | --- | --- |
+| Contract, bindings and native lock | `145817811808` | completed | success | 20:33:23 | 20:33:31 |
+| Host smoke test | `145817812086` | completed | success | 20:33:23 | 20:34:11 |
+| iOS (device and simulator) | `145818297161` | completed | success | 20:34:56 | 20:36:54 |
+| Android (3 ABIs) | `145818297170` | completed | success | 20:35:19 | 20:37:02 |
+| Dart analyze and tests | `145818297149` | completed | success | 20:35:14 | 20:37:08 |
+| OpenHarmony (2 ABIs) | `145818297101` | completed | success | 20:35:11 | 20:38:33 |
+| Example Android APK | `145819183939` | completed | success | 20:37:08 | 20:41:38 |
+| Example iOS simulator build and test | `145819144776` | completed | success | 20:37:00 | 20:45:57 |
+| Publish release artifacts | `145819643478` | completed | skipped | 20:38:34 | 20:38:33 |
+
+All eight validation jobs succeeded at this exact SHA, including both example-app
+jobs that the superseded runs had lost to cancellation. `Publish release artifacts`
+was `skipped` by the `refs/tags/native-v` guard, so this run is **not** publication
+evidence: no release asset, immutable archive or signed installer was produced
+here. The green run covers hosted validation only, for `6c73d4d` exactly; it does
+not transfer to any other SHA and does not establish six-platform signed delivery.
+
+Because `6c73d4d` is the main tip and its run has completed, the
+`cancel-in-progress` loop described above is closed for this tip: no later run
+exists to supersede it. Any subsequent push starts a new concurrency group member
+and will produce its own run, whose result must be recorded separately rather than
+inherited from this one.
