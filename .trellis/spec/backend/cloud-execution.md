@@ -368,3 +368,119 @@ Wrong: change `simulators.dart` while keeping the original cached tool snapshot,
 or assume a newer stable version contains the upstream fix without checking it.
 Correct: verify exact source identity, preserve/invalidate the old cache, apply
 the bounded backport and inspect complete hosted launch/test evidence.
+
+## 10. Hosted validation and evidence
+
+### Scope / Trigger
+
+Applies to every validation claim made about this repository. The rule set lives in
+AGENTS.md and binds all agents and panes:
+
+| Rule | AGENTS.md |
+|---|---|
+| No local builds, tests, benchmarks, emulators or native compilation | line 28 |
+| No dependency/SDK install or restore | line 29 |
+| No artifact, installer, SDK or cache downloads into the workspace | line 30 |
+| No Flutter/Dart/Gradle/CMake/Ninja/Xcode/Hvigor or output-generating package-manager commands | line 31 |
+| Local work is source, text and Git metadata only | line 32 |
+| Validation runs through GitHub Actions; results read via API or logs | line 33 |
+| Artifacts stay on GitHub; record source revision, run IDs, job conclusions, checksums and signing limitations in Trellis | line 34 |
+| No local builds/analysis/installs; `gh` is the read path | line 57 |
+| Fix to green CI before reporting | line 58 |
+| No signing keys in this repository; formal signing only in `qflistudio-release`; CI produces unsigned or debug-signed packages | line 59 |
+| Code/workflow changes go through a PR that is green before merge; docs/Trellis-only may push to main | line 60 |
+| Build and test workflows must carry `pull_request` | line 61 |
+| CI status is read with `gh run list --branch main`; every workflow on the latest main commit must be `success` | line 63 |
+| Build/test/CI/signing/acceptance records belong in docs/development.md | line 65 |
+
+The ban is absolute for this repository. `agent`-scoped convenience, a fast
+local smoke check, or a partially cached toolchain does not create an exception.
+
+### Signatures
+
+Permitted reads. All are metadata reads; none execute product code:
+
+```text
+gh run list --branch main [--commit <full-sha>] [--limit <n>]
+gh run view <run-id> --repo azurekiln2333/qflistudio-git --json headSha,status,conclusion,jobs,url,event,workflowName
+gh run view <run-id> --repo azurekiln2333/qflistudio-git --log-failed
+gh api repos/azurekiln2333/qflistudio-git/actions/runs/<run-id>/artifacts
+gh api repos/azurekiln2333/qflistudio-git/git/ref/heads/main -q .object.sha
+gh pr checks <number>
+git --no-optional-locks -C <clone> status --porcelain --untracked-files=all
+git -C <clone> rev-parse HEAD "HEAD^{tree}"
+git -C <clone> rev-list --left-right --count origin/main...HEAD
+```
+
+Forbidden in this workspace and every pane working in it:
+
+```text
+flutter build | flutter test | flutter analyze | flutter pub get
+dart analyze | dart test | dart pub get
+gradle | ./gradlew | cmake | ninja | xcodebuild | hvigorw | node-gyp
+python3 tool/ci/check_native_install.py | python3 tool/import_artifacts.py
+gh run download | actions/checkout-style artifact fetches | gh release download
+```
+
+The two `tool/` commands in that list are cloud-only: section 2 permits them on a
+GitHub-hosted runner, and the matrix at line 147 routes a local invocation to refusal.
+Running the whole workflow locally via any runner emulator is likewise refused.
+
+### Contracts
+
+- **Triggering is not validating.** A run exists to produce evidence; a run that is
+  `queued`, `in_progress`, `cancelled` or has any job not `success` proves nothing.
+  Report the exact observed state.
+- **Cite the SHA the run actually used.** Read `headSha` from `gh run view` and quote
+  it. A green run at an ancestor is not a green run at the tip.
+- **Enumerate jobs.** Every job in `jobs[]` must be accounted for by name. A `skipped`
+  job is recorded as skipped, never folded into "all green".
+- **Artifacts stay on GitHub.** Read names, IDs and `expires_at` through the API.
+  Never download them into the repository, the workspace or a parent directory.
+- **Records land in two places.** Human-facing acceptance/build/CI/signing record
+  goes to [docs/development.md](../../../docs/development.md). Durable per-task
+  evidence `—` run ID, exact SHA, per-job conclusion, artifact name/id/expiry,
+  checksum, signing limitations `—` goes into the owning `.trellis/tasks/<task>/research/`
+  file. This extends section 3 line 131 and section 6 line 176.
+- **Signing has one owner.** No pane in this repository signs anything. Formal
+  signing is `qflistudio-release` only (AGENTS.md line 59). Anything produced here
+  is unsigned or debug-signed and must be described that way.
+
+### Validation and error matrix
+
+| Observation | Required action |
+|---|---|
+| Run `queued`/`in_progress` | Report pending with the current job breakdown; claim no result. |
+| Job `skipped` (for example `Publish release artifacts` off a `native-v*` tag) | Record as skipped by design; no release claim. |
+| Job `failure` | Read `--log-failed`, repair on a branch, re-run on hosted CI. Never reproduce locally. |
+| Head SHA ≠ the commit being reported | Ignore the result for that commit; find or trigger the run for the exact SHA. |
+| Artifact expired or absent | Record the expiry; the evidence is gone and must be regenerated, not reconstructed. |
+| Someone proposes a local build/test to "save a CI cycle" | Refuse, cite AGENTS.md lines 28\u201333. |
+| Someone proposes signing here | Refuse; route to `qflistudio-release` (line 59). |
+
+### Good / Base / Bad cases
+
+- **Good:** cite run ID, exact `headSha`, per-job conclusions and artifact expiries
+  read through `gh`, with the unsigned/debug signing limitation stated.
+- **Base:** no run exists yet for the tip `—` say so, name the SHA that lacks
+  evidence, and leave the claim open.
+- **Bad:** "CI is green" from a queued run, a run at an ancestor SHA, an unlabelled
+  skipped release job, a locally reproduced test, or a signed-installer claim.
+
+### Required verification
+
+Before any completion or acceptance claim: `gh run view <run-id> --json
+headSha,status,conclusion,jobs` shows the exact commit and every job `success`
+except those explicitly `skipped` by design; `gh api .../actions/runs/<run-id>/artifacts`
+returns the expected names with unexpired `expires_at`; the record exists in
+`docs/development.md` and in the owning task's `research/` file; and no step in the
+process executed product code locally.
+
+### Wrong vs correct
+
+**Wrong:** "Tests pass" after reading a stale run or a queued run, downloading an
+artifact to inspect it locally, or calling an unsigned CI archive a signed release.
+
+**Correct:** read the run metadata with `gh`, quote run ID plus exact SHA plus job
+conclusions, record expiries and the signing limitation in Trellis and
+`docs/development.md`, and leave the claim open until the hosted evidence exists.
