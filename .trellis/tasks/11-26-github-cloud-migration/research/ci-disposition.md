@@ -131,3 +131,70 @@ qfli-git-host-d3bb8fd7592fb0ea25ea02ed5d0b999926c97e03 id=15697673360 expires=20
 
 No artifact was downloaded. This retained CI artifact inventory does not change
 the skipped release-publication verdict above.
+
+## Final state - run 47559209427
+
+**Verified completed-run verdict.** `gh run view 47559209427 --json status,conclusion,jobs`
+returns `status: completed`, `conclusion: success`, eight `success` jobs, one
+`skipped` job and zero `failure`/pending jobs. The earlier observation of this
+section stopped while `Example iOS simulator build and test` was `in_progress`;
+that job has since completed successfully, so no queue or in-progress wording
+below is retained.
+
+- Workflow: **Native libraries**; run `47559209427`, attempt `1`.
+- Event/branch: `push` / `main`.
+- Exact head SHA: `33170bb055cf9b2f9bcb88de2eeb856d7aaad0cb`.
+- Exact tree: `2e8bf26b1171369ddabd6e17ea9bf8510c3ea05c`, verified through GitHub commit metadata.
+- Run status/conclusion: `completed` / `success`.
+- Created at: `2026-12-05T19:22:18Z`.
+
+| Job | Job ID | Status | Conclusion |
+| --- | --- | --- | --- |
+| Host smoke test | `145796304737` | completed | success |
+| Contract, bindings and native lock | `145796305182` | completed | success |
+| iOS (device and simulator) | `145796692824` | completed | success |
+| Android (3 ABIs) | `145796692826` | completed | success |
+| Dart analyze and tests | `145796692836` | completed | success |
+| OpenHarmony (2 ABIs) | `145796692883` | completed | success |
+| Example Android APK | `145797701738` | completed | success |
+| Example iOS simulator build and test | `145798579751` | completed | success |
+| Publish release artifacts | `145798581762` | completed | skipped |
+
+Eight validation jobs succeeded at this exact SHA. `Publish release artifacts`
+was `skipped`, which is the expected `refs/tags/native-v` guard on a `push` to
+`main`; it is not release-publication evidence, and this receipt does not
+establish a signed app or six-platform delivery. The historical successful run
+at `d3bb8fd` above remains a distinct exact-SHA receipt; its result cannot be
+transferred to `33170bb`, and this result cannot be transferred to any later SHA.
+
+### Artifacts for run 47559209427 (metadata only)
+
+The artifact GET at `2026-12-05T19:36:33Z` returned four records, all
+`expired: false`, each bound to run `47559209427` and the exact head SHA above.
+Names are `qfli-git-<platform>-33170bb055cf9b2f9bcb88de2eeb856d7aaad0cb`.
+
+| Platform | Artifact ID | Size (bytes) | Expiry (UTC) |
+| --- | --- | --- | --- |
+| android | `15950055094` | 5226940 | `2026-12-19T19:26:44Z` |
+| host | `15949386520` | 1952086 | `2026-12-19T19:23:27Z` |
+| ohos | `15949217426` | 4270234 | `2026-12-19T19:26:44Z` |
+| ios | `15948887983` | 5007185 | `2026-12-19T19:29:44Z` |
+
+### Watch and confirmation boundaries
+
+Run checks started at UTC `19:36:33`, `19:37:49`, `19:40:05`, and `19:41:05`
+on 2026-12-05: no more than one check per 60 seconds, and 4 minutes 32 seconds
+from first to last observation, within the ten-minute limit. All shell commands
+were bounded to at most 30 seconds; no individual sleep exceeded 20 seconds.
+No rerun, cancellation, dispatch, artifact download or local product execution
+was performed.
+
+The publication-owner question and the preparation-time job/artifact snapshot
+are held, **not sent**, in [publication-request.md](publication-request.md).
+Owner confirmation of the intended published state remains outstanding. Neither
+file was committed or pushed by this assignment; p6 or p1 owns the commit.
+
+Metadata sources: `gh run view 47559209427 --repo azurekiln2333/qflistudio-git
+--json databaseId,headSha,status,conclusion,updatedAt,jobs`,
+`gh api repos/azurekiln2333/qflistudio-git/actions/runs/47559209427/artifacts`,
+and `gh api repos/azurekiln2333/qflistudio-git/git/commits/33170bb055cf9b2f9bcb88de2eeb856d7aaad0cb`.
