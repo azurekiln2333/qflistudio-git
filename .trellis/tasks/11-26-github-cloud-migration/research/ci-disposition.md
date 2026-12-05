@@ -109,3 +109,25 @@ gh api repos/azurekiln2333/qflistudio-git/actions/runs/47061514375 --jq '{id,nam
 gh api --paginate repos/azurekiln2333/qflistudio-git/actions/runs/47061514375/artifacts --jq '{total_count,artifacts: [.artifacts[] | {id,name,created_at,updated_at,expires_at,expired,digest,workflow_run}]}'
 gh run list --workflow native.yml --commit d3bb8fd7592fb0ea25ea02ed5d0b999926c97e03 --limit 10 --json databaseId,headSha,status,conclusion,createdAt,updatedAt,event,workflowName
 ```
+
+## Artifacts (metadata only, not downloaded)
+
+The artifact list is **not empty: four artifacts**. The requested command
+`gh run view 47061514375 --json artifacts -q '.artifacts[] | "\(.name) id=\(.id) size=\(.size_in_bytes) expires=\(.expires_at)"'`
+returned `Unknown JSON field: "artifacts"`. The metadata-only fallback was:
+
+```powershell
+gh api repos/azurekiln2333/qflistudio-git/actions/runs/47061514375/artifacts -q '.artifacts[] | "\(.name) id=\(.id) expires=\(.expires_at)"'
+```
+
+Verbatim fallback output:
+
+```text
+qfli-git-ios-d3bb8fd7592fb0ea25ea02ed5d0b999926c97e03 id=15701112510 expires=2026-12-17T08:48:52Z
+qfli-git-ohos-d3bb8fd7592fb0ea25ea02ed5d0b999926c97e03 id=15698501691 expires=2026-12-17T08:11:35Z
+qfli-git-android-d3bb8fd7592fb0ea25ea02ed5d0b999926c97e03 id=15698453297 expires=2026-12-17T08:11:05Z
+qfli-git-host-d3bb8fd7592fb0ea25ea02ed5d0b999926c97e03 id=15697673360 expires=2026-12-17T08:02:48Z
+```
+
+No artifact was downloaded. This retained CI artifact inventory does not change
+the skipped release-publication verdict above.
