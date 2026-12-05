@@ -198,3 +198,43 @@ Metadata sources: `gh run view 47559209427 --repo azurekiln2333/qflistudio-git
 --json databaseId,headSha,status,conclusion,updatedAt,jobs`,
 `gh api repos/azurekiln2333/qflistudio-git/actions/runs/47559209427/artifacts`,
 and `gh api repos/azurekiln2333/qflistudio-git/git/commits/33170bb055cf9b2f9bcb88de2eeb856d7aaad0cb`.
+
+## Final state - run 47564438047
+
+**Verified completed-run verdict: `cancelled`, not success.** Captured with
+`gh run view 47564438047 --json databaseId,headSha,event,status,conclusion,createdAt,updatedAt,jobs`.
+No job failed, but two example-app jobs were cancelled, so the attempt is not a
+validation receipt for this commit.
+
+- Workflow: **Native libraries**; run `47564438047`, attempt `1`.
+- Event/branch: `push` / `main`.
+- Exact head SHA: `bc6599ef7e60c354e22438a326dc532e10090703`.
+- Created at: `2026-12-05T20:16:35Z`; updated/completed at `2026-12-05T20:29:20Z`.
+- Run status/conclusion: `completed` / `cancelled`.
+- Job counts: 9 total, 6 `success`, 2 `cancelled`, 1 `skipped`, 0 `failure`.
+
+| Job | Job ID | Status | Conclusion | Started (UTC) | Completed (UTC) |
+| --- | --- | --- | --- | --- | --- |
+| Host smoke test | `145812896434` | completed | success | 20:17:14 | 20:17:51 |
+| Contract, bindings and native lock | `145812896866` | completed | success | 20:17:53 | 20:18:03 |
+| Android (3 ABIs) | `145813263687` | completed | success | 20:18:31 | 20:20:19 |
+| iOS (device and simulator) | `145813263698` | completed | success | 20:19:57 | 20:21:53 |
+| Dart analyze and tests | `145813263719` | completed | success | 20:20:49 | 20:22:30 |
+| OpenHarmony (2 ABIs) | `145813263725` | completed | success | 20:20:06 | 20:22:30 |
+| Example Android APK | `145814028958` | completed | **cancelled** | 20:21:42 | 20:26:17 |
+| Example iOS simulator build and test | `145814523844` | completed | **cancelled** | 20:21:58 | 20:29:20 |
+| Publish release artifacts | `145814724169` | completed | skipped | 20:22:30 | 20:22:30 |
+
+`gh run view 47564438047 --log-failed` returned no output and exit `0`: a cancelled
+run produces no failure log, so there is no error line to record. No workflow or
+product change was made.
+
+Two consecutive tip runs are cancelled rather than green: `47563902158` at
+`1e18703` (2 success, 7 cancelled) and `47564438047` at `bc6599e` (6 success,
+2 cancelled, 1 skipped). The only green tip run in this sequence remains
+`47562712243` at `c9a1123` (`completed` / `success`, 8 jobs success, release
+skipped). Each cancel coincides with a newer push superseding the run: `1e18703`
+by `bc6599e`, and `bc6599e` by `dd5c99d` (run `47565375939`). The cancellation
+cause is therefore supersession by the next push, not a check failure. This
+receipt does not claim `bc6599e` or `1e18703` passed validation; their newest
+attempts were cancelled before the example-app jobs finished.
