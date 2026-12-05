@@ -139,9 +139,18 @@ Cleanup remains inventory only under `cleanup-procedure.md`. The D-drive source,
 remain intact. No local build/test/analyzer/install/artifact download or WSL
 operation occurred.
 
-## CI receipt 2026-12-05 - run 47061514375
+<a id="ci-receipt-2026-12-05---run-47061514375"></a>
 
-Read back from GitHub Actions on 2026-12-05 using:
+## CI receipt - run 47061514375
+
+Run timestamps (UTC): **createdAt `2026-12-03T07:52:16Z` / updatedAt
+`2026-12-03T09:12:41Z`**. Both the live `gh run view` response and the run
+REST metadata report these values. The supplied updatedAt
+`2026-12-05T04:12:41Z` is not the value returned by GitHub.
+
+Metadata read-back date: **2026-12-05** (UTC), separate from the run timestamps.
+The previous dated heading is retained only as a link anchor for `implement.md`.
+Commands:
 
 ```powershell
 gh run view 47061514375 --json name,headSha,status,conclusion,createdAt,updatedAt,event
@@ -154,8 +163,8 @@ gh run view 47061514375 --json jobs -q '.jobs[] | "\(.name): \(.conclusion)"'
 - headSha: `d3bb8fd7592fb0ea25ea02ed5d0b999926c97e03`.
 - Status: `completed`.
 - Conclusion: `success`.
-- Created at: `2026-12-03T07:52:16Z`.
-- Updated at: `2026-12-03T09:12:41Z`.
+- createdAt (UTC): `2026-12-03T07:52:16Z`.
+- updatedAt (UTC): `2026-12-03T09:12:41Z`.
 
 Verbatim job conclusion list:
 
@@ -184,9 +193,11 @@ adapters, OHOS cloud app/runtime, signed device packages and app installers
 remain follow-ups; this receipt supplies no evidence closing those gaps.
 
 Only the Gate 2 baseline-limits checkbox in `../implement.md` is satisfied by
-this receipt. The two queries do not provide artifact names/IDs/expiry/digests
-or signing evidence, downstream consumer exact-candidate validation, push-gate
-verification, source/GitHub/target parity, or final ownership acknowledgement.
+this receipt. The two queries above do not provide artifact names/IDs/expiry/digests.
+The metadata-only artifact inventory and supersession of the older `done.json`
+CI reference are recorded in [CI disposition](ci-disposition.md). Neither receipt
+establishes signing evidence, downstream consumer exact-candidate validation,
+push-gate verification, source/GitHub/target parity, or final ownership acknowledgement.
 All other unchecked gates remain open. The historical API-3 artifact expiry
 **2026-12-05** and the planning-only native-hydration follow-up are unchanged;
 this successful run does not replace the locked native identities or authorize
